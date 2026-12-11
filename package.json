@@ -1,0 +1,47 @@
+{
+  "name": "chat-unificado-obs",
+  "version": "2.0.0",
+  "description": "Chat unificado Twitch + YouTube para OBS Studio, com servidor local e painel visual.",
+  "type": "module",
+  "bin": {
+    "chat-unificado-obs": "./bin/chat-unificado.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node ./bin/chat-unificado.js",
+    "check": "node --check ./bin/chat-unificado.js && node --check ./src/server.mjs",
+    "pack:check": "npm pack --dry-run"
+  },
+  "keywords": [
+    "obs",
+    "twitch",
+    "youtube",
+    "live-chat",
+    "streaming",
+    "chat-overlay"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SEU_USUARIO/chat-unificado-obs.git"
+  },
+  "homepage": "https://github.com/SEU_USUARIO/chat-unificado-obs#readme",
+  "bugs": {
+    "url": "https://github.com/SEU_USUARIO/chat-unificado-obs/issues"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "public/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "dependencies": {
+    "ws": "8.21.3",
+    "youtube-chat-next": "3.1.0"
+  }
+}

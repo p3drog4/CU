@@ -1,0 +1,5 @@
+website/
+.github/
+CONTRIBUTING.md
+.gitignore
+.npmignore
