@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b12">
+<title>Chat Unificado — Instalação</title>
+<style>
+:root{color-scheme:dark;--bg:#090a11;--panel:#121522;--panel2:#171b2b;--line:#292f43;--fg:#f3f5ff;--mut:#a2aac1;--acc:#9b78ff;--cyan:#54d8ef;--green:#5bd3a4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#30205c 0,transparent 38%),var(--bg);color:var(--fg);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:800;letter-spacing:.13em}.mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid #8c6dff;border-radius:10px;background:#8c6dff22;color:#d8caff}.top small{color:var(--mut)}.hero{padding:76px 0 54px;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #5bd3a444;border-radius:99px;color:#a8f2d4;background:#5bd3a411;font-size:12px;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font-size:clamp(38px,5.5vw,64px);line-height:1.03;letter-spacing:-.045em;margin:20px 0 18px;max-width:680px}h1 span{color:#bba6ff}.lead{font-size:17px;color:var(--mut);max-width:560px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 16px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border-radius:11px;text-decoration:none;font-weight:750;border:1px solid var(--line);background:#ffffff08}.btn.primary{background:linear-gradient(120deg,#8e6af8,#6c56d8);border-color:#a78bfa;color:white;box-shadow:0 8px 30px #8b68ff40}.fine{font-size:12px;color:var(--mut)}.hero-art{padding:14px;border:1px solid #ffffff16;border-radius:18px;background:linear-gradient(145deg,#17172a,#0e111d);box-shadow:0 25px 80px #0008}.hero-art svg{width:100%;display:block;height:auto}.section{padding:54px 0;border-top:1px solid #ffffff10}.section-head{max-width:690px;margin-bottom:25px}.kicker{font-size:11px;font-weight:800;color:var(--cyan);letter-spacing:.16em;text-transform:uppercase}.section h2{font-size:clamp(27px,3.6vw,39px);letter-spacing:-.035em;line-height:1.12;margin:9px 0 10px}.section-head p{color:var(--mut);margin:0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:20px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel));border-radius:15px;min-width:0}.num{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:#9b78ff22;color:#cfbfff;font-size:13px;font-weight:800}.step h3{font-size:16px;margin:13px 0 6px}.step p{font-size:13px;color:var(--mut);margin:0}.code{display:inline-block;margin-top:12px;padding:8px 10px;border:1px solid #ffffff13;border-radius:8px;background:#090c14;color:#c7c4ff;font:12px/1.4 Consolas,monospace;overflow-wrap:anywhere}.callout{display:flex;gap:13px;align-items:flex-start;margin-top:18px;padding:15px;border:1px solid #54d8ef33;border-radius:12px;background:#54d8ef0d;color:#c4eaf0;font-size:13px}.callout b{color:#fff}.obs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.obs-card{padding:19px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}.obs-card h3{margin:0 0 8px;font-size:16px}.obs-card p{margin:0 0 10px;color:var(--mut);font-size:13px}.obs-card svg{width:100%;height:auto;display:block;margin:8px 0 12px;background:#0c101a;border-radius:10px}.obs-url{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:8px;background:#090c14;border:1px solid #ffffff17;font:12px Consolas,monospace;color:#d9d1ff;overflow-wrap:anywhere}.copy{flex:0 0 auto;border:0;border-radius:6px;padding:6px 8px;background:#9b78ff;color:white;font-weight:700;cursor:pointer}.layouts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.layout{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.layout svg{width:100%;height:auto;display:block;border-radius:9px;background:#080b12}.layout h3{margin:12px 0 3px;font-size:14px}.layout p{margin:0;color:var(--mut);font-size:12px}.next{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:23px;border:1px solid #8068dc66;border-radius:16px;background:linear-gradient(120deg,#7a5be522,#45d3e511)}.next h3{margin:0 0 5px;font-size:18px}.next p{margin:0;color:var(--mut);font-size:13px}.next .btn{white-space:nowrap}.footer{padding:30px 0 44px;color:var(--mut);font-size:12px;border-top:1px solid #ffffff10}.footer strong{color:var(--fg)}
+svg text{font-family:Inter,system-ui,sans-serif}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding:54px 0 40px;gap:28px}.steps{grid-template-columns:1fr}.obs-grid{grid-template-columns:1fr}.layouts{grid-template-columns:1fr}.next{align-items:flex-start;flex-direction:column}.top small{display:none}}
+
+/* APRESENTAÇÃO HORIZONTAL: cada secção é uma etapa do percurso */
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;min-height:100dvh}
+.top{flex:0 0 66px;min-height:66px;padding:10px 0}
+.deck-nav{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding-top:9px;padding-bottom:9px;overflow-x:auto;scrollbar-width:none}
+.deck-nav::-webkit-scrollbar{display:none}
+.deck-nav button{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:#ffffff06;color:var(--mut);font:inherit;font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;transition:.2s ease}
+.deck-nav button b{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#ffffff10;color:var(--fg);font-size:10px}
+.deck-nav button:hover{border-color:#8c6dff;color:var(--fg)}
+.deck-nav button.active{background:#9b78ff20;border-color:#9b78ff;color:#f5f0ff;box-shadow:0 0 20px #9b78ff18}
+.deck-nav button.active b{background:#9b78ff;color:#fff}
+.deck{position:relative;flex:1 1 auto;min-height:0;width:100%;overflow:hidden}
+.deck-track{height:100%;width:100%;display:flex;transform:translateX(0);transition:transform .55s cubic-bezier(.22,.75,.2,1);will-change:transform}
+.deck-slide{position:relative;flex:0 0 100%;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:10px 18px;border-top:0!important}
+.deck-slide>.wrap{width:min(1080px,100%);max-width:1080px;margin:0 auto}
+.deck-slide.hero{display:grid;padding:10px 18px;grid-template-columns:1.05fr .95fr;gap:30px}
+.deck-slide.hero h1{font-size:clamp(34px,4.5vw,58px);margin:12px 0}
+.deck-slide.hero .lead{font-size:15px}
+.deck-slide.hero .hero-art{padding:10px}
+.deck-slide.hero .hero-art svg{max-height:48dvh}
+.deck-slide.section{padding:14px 18px}
+.deck-slide.section>.wrap{padding:0}
+.deck-slide .section-head{margin:0 auto 18px}
+.deck-slide .section h2{font-size:clamp(24px,3vw,34px);margin:6px 0 8px}
+.deck-slide .step{padding:14px}
+.deck-slide .step h3{margin:8px 0 4px;font-size:14px}
+.deck-slide .step p{font-size:12px;line-height:1.4}
+.deck-slide .step svg{max-height:78px}
+.deck-slide .callout{margin-top:10px;padding:10px 12px;font-size:12px}
+.deck-slide .obs-card{padding:14px}
+.deck-slide .obs-card svg{max-height:128px}
+.deck-slide .obs-card h3{font-size:14px}
+.deck-slide .obs-card p{font-size:12px;line-height:1.4}
+.deck-slide .layout{padding:10px}
+.deck-slide .layout h3{margin-top:8px}
+.deck-slide .layout svg{max-height: min(34dvh,190px)}
+.deck-slide .next{width:min(900px,100%);margin:auto;padding:clamp(22px,4vw,42px)}
+.deck-slide .next h3{font-size:clamp(24px,3.6vw,38px)}
+.deck-slide .next p{max-width:600px;line-height:1.6}
+.deck:after{content:'ROLE OU USE ← → PARA AVANÇAR';position:absolute;right:22px;bottom:12px;color:#8f98b4;font-size:9px;font-weight:700;letter-spacing:.13em;pointer-events:none;opacity:.65}
+.deck-slide:not(.active){pointer-events:none}
+.deck-slide.active{pointer-events:auto}
+@media(max-width:780px){
+ .top{flex-basis:54px;min-height:54px;padding:7px 0}
+ .deck-nav{justify-content:flex-start;padding-top:7px;padding-bottom:7px}
+ .deck-nav button{padding:5px 10px;min-height:33px;font-size:11px}
+ .deck-nav{justify-content:center;gap:4px}
+ .deck-nav button{gap:4px;padding:3px 5px;font-size:9px}
+ .deck-nav button b{width:16px;height:16px}
+ .deck-slide{padding:8px 12px}
+ .deck-slide.hero{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:8px;align-content:center}
+ .deck-slide.hero>div:first-child{align-self:end}
+ .deck-slide.hero .hero-art{max-width:560px;width:100%;margin:0 auto;align-self:start}
+ .deck-slide.hero .hero-art svg{max-height:31dvh}
+ .deck-slide.hero h1{font-size:clamp(29px,7vw,42px);max-width:none}
+ .deck-slide.hero .lead{font-size:13px;line-height:1.4}
+ .deck-slide.hero .actions{margin:12px 0 8px}
+ .deck-slide.section{padding:8px 12px}
+ .deck-slide .section-head{margin-bottom:12px}
+ .deck-slide .section-head p{font-size:12px;line-height:1.4}
+ .deck-slide .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .deck-slide .step{padding:8px;border-radius:10px}
+ .deck-slide .step p{font-size:10px;line-height:1.3}
+ .deck-slide .step svg{max-height:58px}
+ .deck-slide .callout{font-size:10px;line-height:1.35;padding:8px;margin-top:7px}
+ .deck-slide .obs-grid{grid-template-columns:1fr 1fr;gap:8px}
+ .deck-slide .obs-card{padding:9px}
+ .deck-slide .obs-card p{font-size:10px;line-height:1.3}
+ .deck-slide .obs-card svg{max-height:100px}
+ .deck-slide .obs-url{font-size:9px;padding:6px;gap:4px}
+ .deck-slide .copy{font-size:10px;padding:5px}
+ .deck-slide .layouts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .deck-slide .layout{padding:7px}
+ .deck-slide .layout h3{font-size:11px;margin:6px 0 2px}
+ .deck-slide .layout p{font-size:9px;line-height:1.25}
+ .deck-slide .layout svg{max-height:110px}
+ .deck:after{right:12px;bottom:7px;font-size:8px}
+}
+@media(max-height:650px) and (min-width:781px){
+ .deck-slide.hero .hero-art svg{max-height:38dvh}
+ .deck-slide .step svg{max-height:54px}
+ .deck-slide .obs-card svg{max-height:94px}
+ .deck-slide .layout svg{max-height:120px}
+ .deck-slide .callout{padding:7px 9px;margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){.deck-track{transition:none}}
+
+/* AJUSTE VISUAL: hero mais contido e centralizado; navegação mais confortável */
+.deck-slide.hero{
+  padding-left:max(24px, calc((100vw - 1320px) / 2));
+  padding-right:max(24px, calc((100vw - 1320px) / 2));
+}
+.deck-slide.hero .hero-art{max-width:100%;}
+.deck-slide.hero .hero-art svg{max-height:44dvh;}
+.deck-nav button{
+  min-height:42px;
+  padding:8px 16px;
+  gap:9px;
+  font-size:13px;
+}
+.deck-nav button b{width:24px;height:24px;font-size:11px;}
+@media(max-width:780px){
+  .deck-slide.hero{padding:8px 14px;}
+  .deck-slide.hero .hero-art svg{max-height:29dvh;}
+  .deck-nav button{min-height:36px;padding:5px 9px;gap:5px;font-size:10.5px;}
+  .deck-nav button b{width:18px;height:18px;font-size:9px;}
+}
+@media(max-width:380px){
+  .deck-nav{gap:3px;}
+  .deck-nav button{padding:4px 6px;font-size:9.5px;}
+  .deck-nav button b{width:16px;height:16px;font-size:8px;}
+}
+
+
+/* CORREÇÃO REAL DO HERO: conteúdo limitado e centralizado como um único bloco */
+.deck-slide.hero{
+  display:grid;
+  grid-template-columns:minmax(0, 430px) minmax(0, 520px);
+  justify-content:center;
+  align-content:center;
+  align-items:center;
+  column-gap:clamp(24px, 3vw, 46px);
+  row-gap:22px;
+  padding:24px 28px;
+  margin:0;
+}
+.deck-slide.hero>div:first-child{
+  width:100%;
+  max-width:430px;
+  min-width:0;
+  justify-self:end;
+}
+.deck-slide.hero .hero-art{
+  width:100%;
+  max-width:520px;
+  min-width:0;
+  justify-self:start;
+}
+.deck-slide.hero .hero-art svg{
+  width:100%;
+  max-height:52dvh;
+  object-fit:contain;
+}
+@media(max-width:980px){
+  .deck-slide.hero{
+    grid-template-columns:minmax(0, 560px);
+    grid-template-rows:auto auto;
+    justify-content:center;
+    gap:16px;
+    padding:18px 22px;
+    align-content:center;
+  }
+  .deck-slide.hero>div:first-child{
+    max-width:560px;
+    justify-self:center;
+  }
+  .deck-slide.hero .hero-art{
+    max-width:560px;
+    justify-self:center;
+  }
+  .deck-slide.hero .hero-art svg{max-height:36dvh}
+}
+@media(max-width:520px){
+  .deck-slide.hero{padding:10px 14px;gap:12px}
+  .deck-slide.hero h1{font-size:clamp(28px,8vw,38px)}
+  .deck-slide.hero .lead{font-size:12px}
+  .deck-slide.hero .actions{gap:8px;margin:10px 0 6px}
+  .deck-slide.hero .btn{padding:10px 12px;font-size:12px}
+  .deck-slide.hero .fine{font-size:10px}
+  .deck-slide.hero .hero-art{padding:7px}
+  .deck-slide.hero .hero-art svg{max-height:27dvh}
+}
+
+</style>
+</head>
+<body>
+<header class="wrap top"><div class="brand"><span class="mark">CU</span> CHAT UNIFICADO</div><small>TWITCH + YOUTUBE · OBS STUDIO</small></header>
+<nav class="deck-nav wrap" aria-label="Etapas da instalação">
+ <button type="button" class="active" data-step="0" aria-current="step"><b>01</b><span>Início</span></button>
+ <button type="button" data-step="1"><b>02</b><span>Instalar</span></button>
+ <button type="button" data-step="2"><b>03</b><span>OBS</span></button>
+ <button type="button" data-step="3"><b>04</b><span>Layouts</span></button>
+ <button type="button" data-step="4"><b>05</b><span>Finalizar</span></button>
+</nav>
+<main class="deck" id="deck" aria-label="Apresentação de instalação">
+<div class="deck-track" id="deckTrack">
+<section class="wrap hero">
+ <div>
+  <span class="eyebrow"><i class="dot"></i> INSTALAÇÃO SIMPLES · WINDOWS 10/11</span>
+  <h1>Seu chat. Duas plataformas. <span>Uma tela.</span></h1>
+  <p class="lead">Junte os comentários da Twitch e do YouTube em uma única fonte do OBS. Instale uma vez e controle os canais, os filtros e o visual pelo painel dentro do próprio OBS.</p>
+  <div class="actions"><button class="btn primary" type="button" data-copy="npx --yes chat-unificado-obs@latest">Copiar comando</button>
+<a class="btn" href="https://github.com/SEU_USUARIO/chat-unificado-obs" target="_blank" rel="noopener noreferrer">GitHub oficial ↗</a><button class="btn" type="button" data-go="1">Ver passo a passo <span aria-hidden="true">→</span></button></div>
+  <p class="fine">Requer Node.js 22 ou superior e conexão com a internet. O comando prepara e inicia o chat automaticamente.</p>
+ </div>
+ <div class="hero-art"><svg viewBox="0 0 520 350" role="img" aria-label="Demonstração do chat unificado recebendo mensagens de Twitch e YouTube e exibindo-as no OBS">
+  <defs><linearGradient id="g1" x1="0" x2="1"><stop stop-color="#a879ff"/><stop offset="1" stop-color="#50d8ef"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <rect x="13" y="14" width="494" height="322" rx="18" fill="#0b0e18" stroke="#343951"/>
+  <rect x="28" y="29" width="464" height="31" rx="8" fill="#181d2d"/><circle cx="44" cy="44" r="4" fill="#ff6e91"/><circle cx="58" cy="44" r="4" fill="#ffc86b"/><circle cx="72" cy="44" r="4" fill="#5bd3a4"/><text x="91" y="48" font-size="10" fill="#c7cde0" font-weight="700">CHAT UNIFICADO · OBS</text>
+  <rect x="28" y="75" width="122" height="38" rx="9" fill="#7045bd" fill-opacity=".22" stroke="#a879ff"/><text x="89" y="91" font-size="10" fill="#cdbbff" text-anchor="middle" font-weight="700">TWITCH</text><text x="89" y="103" font-size="8" fill="#a9adc3" text-anchor="middle">captura de chat</text>
+  <rect x="164" y="75" width="122" height="38" rx="9" fill="#e34b61" fill-opacity=".13" stroke="#ff687b"/><text x="225" y="91" font-size="10" fill="#ff9eae" text-anchor="middle" font-weight="700">YOUTUBE</text><text x="225" y="103" font-size="8" fill="#a9adc3" text-anchor="middle">captura local</text>
+  <path d="M150 94H320M286 94H320" stroke="url(#g1)" stroke-width="2"/><path d="m314 88 7 6-7 6" fill="none" stroke="#65d8eb" stroke-width="2"/>
+  <rect x="330" y="75" width="147" height="38" rx="9" fill="#50d8ef" fill-opacity=".1" stroke="#50d8ef"/><text x="403" y="91" font-size="10" fill="#9beafa" text-anchor="middle" font-weight="700">OBS STUDIO</text><text x="403" y="103" font-size="8" fill="#a9adc3" text-anchor="middle">uma fonte de navegador</text>
+  <g transform="translate(44 137)"><rect width="432" height="49" rx="9" fill="#24283a" stroke="#6d668f"/><rect width="4" height="49" rx="2" fill="#a879ff"/><text x="16" y="19" font-size="11" fill="#cdbbff" font-weight="700">ana_live</text><text x="16" y="35" font-size="11" fill="#f0f2fa">Boa noite, chat! 💜</text></g>
+  <g transform="translate(44 196)"><rect width="432" height="49" rx="9" fill="#24283a" stroke="#3e9fb0"/><rect width="4" height="49" rx="2" fill="#50d8ef"/><text x="16" y="19" font-size="11" fill="#9beafa" font-weight="700">lucas</text><text x="16" y="35" font-size="11" fill="#f0f2fa">Cheguei pelo YouTube!</text></g>
+  <g transform="translate(44 255)"><rect width="432" height="49" rx="9" fill="#24283a" stroke="#6d668f"/><rect width="4" height="49" rx="2" fill="#a879ff"/><text x="16" y="19" font-size="11" fill="#cdbbff" font-weight="700">maria</text><text x="16" y="35" font-size="11" fill="#f0f2fa">Esse layout ficou lindo!</text></g>
+  <path d="M44 319H476" stroke="url(#g1)" stroke-width="2" filter="url(#glow)"/>
+ </svg></div>
+</section>
+
+<section class="section" id="instalar">
+<div class="wrap">
+ <div class="section-head">
+  <span class="kicker">ETAPA 1 · INSTALAÇÃO RÁPIDA</span>
+  <h2>Um comando prepara tudo.</h2>
+  <p>Instale o Node.js uma única vez. Depois, copie o comando, cole no PowerShell e pressione Enter. O painel será aberto automaticamente.</p>
+ </div>
+ <div class="steps">
+  <article class="step"><span class="num">01</span><h3>Instale o Node.js LTS</h3><p>Baixe e instale a versão LTS do Node.js. O npm e o npx serão incluídos automaticamente.</p><a class="code" href="https://nodejs.org/en/download/" target="_blank" rel="noopener noreferrer">nodejs.org · Baixar Node.js ↗</a></article>
+  <article class="step"><span class="num">02</span><h3>Abra o PowerShell</h3><p>No Windows, abra o menu Iniciar, digite PowerShell e execute o aplicativo. Não é necessário abrir como administrador.</p><div class="code">Windows → PowerShell</div></article>
+  <article class="step"><span class="num">03</span><h3>Copie e execute</h3><p>Cole o comando abaixo e pressione Enter. O npm baixa o pacote e inicia o servidor local.</p><button class="btn primary" type="button" data-copy="npx --yes chat-unificado-obs@latest">Copiar comando</button></article>
+ </div>
+ <div class="callout"><span>⌘</span><div><b>Comando de instalação</b><div class="code">npx --yes chat-unificado-obs@latest</div><p style="margin:8px 0 0">Mantenha o PowerShell aberto durante a transmissão. Para encerrar o servidor, volte à janela e pressione <b>CTRL+C</b>.</p></div></div>
+ <div class="callout"><span>i</span><div><b>Importante:</b> o comando fica disponível depois que o projeto for publicado no npm. O link do GitHub também será atualizado quando o repositório oficial for criado.</div></div>
+</div>
+</section>
+
+<section class="section"><div class="wrap">
+ <div class="section-head"><span class="kicker">ETAPA 1 · CONFIGURAR O OBS</span><h2>Adicione o painel e a fonte uma única vez.</h2><p>Depois de executar o comando no PowerShell, o painel será aberto automaticamente. Mantenha essa janela do PowerShell aberta enquanto configura o OBS e durante a transmissão.</p></div>
+ <div class="obs-grid">
+  <article class="obs-card"><h3>1. Painel de controle</h3><p>No OBS, abra <b>Exibir → Docas → Docas de navegador personalizadas</b>. Crie uma doca com o nome “Chat Unificado”.</p>
+   <svg viewBox="0 0 430 150" role="img" aria-label="Demonstração de uma doca personalizada do OBS com o painel Chat Unificado"><rect x="8" y="8" width="414" height="134" rx="9" fill="#171d2b" stroke="#434d67"/><rect x="8" y="8" width="414" height="26" rx="9" fill="#222b3e"/><circle cx="23" cy="21" r="4" fill="#a879ff"/><text x="36" y="24" fill="#dce1f0" font-size="10">Docas de navegador personalizadas</text><text x="23" y="52" fill="#aeb8d0" font-size="9">Nome da doca</text><rect x="23" y="59" width="130" height="23" rx="4" fill="#0c111d" stroke="#8f70ff"/><text x="32" y="74" fill="#f3f5ff" font-size="10">Chat Unificado</text><text x="170" y="52" fill="#aeb8d0" font-size="9">URL</text><rect x="170" y="59" width="236" height="23" rx="4" fill="#0c111d" stroke="#8f70ff"/><text x="179" y="74" fill="#c7c4ff" font-size="9">127.0.0.1:8000/?painel</text><rect x="325" y="101" width="81" height="25" rx="5" fill="#7254cf"/><text x="365" y="117" fill="#fff" font-size="9" text-anchor="middle" font-weight="700">Aplicar</text></svg>
+   <div class="obs-url"><span>http://127.0.0.1:8000/?painel</span><button class="copy" data-copy="http://127.0.0.1:8000/?painel">Copiar</button></div>
+  </article>
+  <article class="obs-card"><h3>2. Fonte do chat</h3><p>Em <b>Fontes → + → Navegador</b>, adicione uma fonte chamada “Chat Unificado”. Use o endereço abaixo e largura/altura iniciais de 500 × 800.</p>
+   <svg viewBox="0 0 430 150" role="img" aria-label="Demonstração de uma fonte Navegador no OBS com o chat transparente"><rect x="8" y="8" width="414" height="134" rx="9" fill="#171d2b" stroke="#434d67"/><rect x="20" y="20" width="110" height="110" rx="7" fill="#0c111d" stroke="#56627c"/><path d="M30 31h90M30 42h90M30 53h90" stroke="#252d40"/><text x="75" y="80" text-anchor="middle" fill="#aeb8d0" font-size="10">Fonte</text><text x="75" y="94" text-anchor="middle" fill="#aeb8d0" font-size="9">Navegador</text><path d="M145 75h33m-8-7 8 7-8 7" fill="none" stroke="#8f70ff" stroke-width="2"/><rect x="190" y="20" width="216" height="110" rx="7" fill="#0b0d15" stroke="#56627c"/><rect x="203" y="33" width="190" height="26" rx="5" fill="#272b3d" stroke="#8f70ff"/><text x="212" y="49" fill="#d8caff" font-size="9">ana_live: Olá, chat!</text><rect x="203" y="67" width="190" height="26" rx="5" fill="#272b3d" stroke="#50d8ef"/><text x="212" y="83" fill="#baf5ff" font-size="9">lucas: Cheguei!</text></svg>
+   <div class="obs-url"><span>http://127.0.0.1:8000/?obs</span><button class="copy" data-copy="http://127.0.0.1:8000/?obs">Copiar</button></div>
+  </article>
+ </div>
+ <div class="callout"><span>✓</span><div>Depois dessa configuração, você não precisa recriar as fontes. No dia a dia, execute o comando de inicialização e controle tudo pela doca do OBS. Não é necessário manter outro navegador aberto; mantenha apenas o terminal do servidor ativo.</div></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+ <div class="section-head"><span class="kicker">PERSONALIZAÇÃO</span><h2>O chat pode ter estilos diferentes.</h2><p>Estes exemplos são demonstrações simplificadas. Os modelos, cores e efeitos podem ser alterados no painel dentro do OBS.</p></div>
+ <div class="layouts">
+  <article class="layout"><svg viewBox="0 0 300 142" role="img" aria-label="Exemplo de layout clássico com balões escuros"><rect width="300" height="142" fill="#0b0e16"/><rect x="14" y="15" width="272" height="48" rx="9" fill="#282d3d"/><text x="27" y="34" fill="#c4a8ff" font-size="12" font-weight="700">ana_live</text><text x="27" y="51" fill="#fff" font-size="12">Boa noite, pessoal!</text><rect x="14" y="76" width="272" height="48" rx="9" fill="#282d3d"/><text x="27" y="95" fill="#a9eefa" font-size="12" font-weight="700">lucas</text><text x="27" y="112" fill="#fff" font-size="12">Cheguei pelo YouTube!</text></svg><h3>Clássico</h3><p>Balões sólidos e leitura direta.</p></article>
+  <article class="layout"><svg viewBox="0 0 300 142" role="img" aria-label="Exemplo de layout minimalista com mensagens sem balão"><rect width="300" height="142" fill="#0b0e16"/><text x="20" y="34" fill="#c4a8ff" font-size="12" font-weight="700">ana_live:</text><text x="89" y="34" fill="#fff" font-size="12">Boa noite, pessoal!</text><path d="M20 47H280" stroke="#32394c"/><text x="20" y="77" fill="#a9eefa" font-size="12" font-weight="700">lucas:</text><text x="67" y="77" fill="#fff" font-size="12">Cheguei pelo YouTube!</text><path d="M20 90H280" stroke="#32394c"/><text x="20" y="120" fill="#c4a8ff" font-size="12" font-weight="700">maria:</text><text x="77" y="120" fill="#fff" font-size="12">Muito bom!</text></svg><h3>Minimalista</h3><p>Sem balões, com foco no texto.</p></article>
+  <article class="layout"><svg viewBox="0 0 300 142" role="img" aria-label="Exemplo de layout neon com borda luminosa"><rect width="300" height="142" fill="#0b0e16"/><rect x="14" y="15" width="272" height="48" rx="9" fill="#17152b" stroke="#d05bff" stroke-width="1.5"/><text x="27" y="34" fill="#ff9fe9" font-size="12" font-weight="700">ana_live</text><text x="27" y="51" fill="#fff" font-size="12">Boa noite, pessoal!</text><rect x="14" y="76" width="272" height="48" rx="9" fill="#101e2c" stroke="#4bdff0" stroke-width="1.5"/><text x="27" y="95" fill="#a9f7ff" font-size="12" font-weight="700">lucas</text><text x="27" y="112" fill="#fff" font-size="12">Cheguei pelo YouTube!</text></svg><h3>Neon</h3><p>Bordas luminosas e cores animadas.</p></article>
+ </div>
+</div></section>
+
+<section class="wrap section"><div class="next"><div><span class="kicker">ETAPA 5 · CONCLUÍDO</span><h3>Pronto para entrar ao vivo.</h3><p>Abra o OBS, mantenha o servidor ativo e use a doca “Chat Unificado” para conectar os canais e personalizar a aparência. O botão <b>?</b> explica os controles dentro do próprio painel.</p></div><button class="btn primary" type="button" data-go="0">Rever apresentação</button></div></section>
+</div>
+</main>
+<script>
+// Copiar endereços para o OBS.
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const v=b.dataset.copy;try{await navigator.clipboard.writeText(v);b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar',1300)}catch{const t=document.createElement('textarea');t.value=v;document.body.append(t);t.select();document.execCommand('copy');t.remove();b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar',1300)}}));
+
+// Navegação da apresentação: botões, roda do mouse, teclado e gesto horizontal.
+(()=>{
+ const deck=document.getElementById('deck'),track=document.getElementById('deckTrack');
+ if(!deck||!track)return;
+ const slides=[...track.children],buttons=[...document.querySelectorAll('.deck-nav [data-step]')];
+ slides.forEach(slide=>slide.classList.add('deck-slide'));
+ let current=0,lastWheel=0,wheelSum=0,startX=0,startY=0,pointer=null;
+ const go=(n)=>{
+  current=Math.max(0,Math.min(slides.length-1,n));
+  track.style.transform=`translateX(-${current*100}%)`;
+  slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',i===current?'false':'true')});
+  buttons.forEach((b,i)=>{b.classList.toggle('active',i===current);if(i===current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  const active=buttons[current];if(active)active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+ };
+ buttons.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.step)));
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const target=document.querySelector(a.getAttribute('href'));if(target){const idx=slides.indexOf(target);if(idx>=0){e.preventDefault();go(idx)}}}));
+ deck.addEventListener('wheel',e=>{
+  if(e.ctrlKey)return;
+  e.preventDefault();wheelSum+=e.deltaY;
+  const now=Date.now();
+  if(Math.abs(wheelSum)>42&&now-lastWheel>520){go(current+(wheelSum>0?1:-1));lastWheel=now;wheelSum=0}
+ },{passive:false});
+ document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;
+  const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1,' ':1}[e.key];
+  if(d!==undefined){go(current+d);e.preventDefault()}else if(e.key==='Home'){go(0);e.preventDefault()}else if(e.key==='End'){go(slides.length-1);e.preventDefault()}
+ });
+ deck.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button,a'))return;pointer=e.pointerId;startX=e.clientX;startY=e.clientY});
+ deck.addEventListener('pointerup',e=>{if(pointer!==e.pointerId)return;const dx=e.clientX-startX,dy=e.clientY-startY;pointer=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.2)go(current+(dx<0?1:-1))});
+ deck.addEventListener('pointercancel',()=>pointer=null);
+ go(0);
+})();
+
+</script>
+</body></html>
