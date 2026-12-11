@@ -4,9 +4,8 @@ O `index.html` é a apresentação horizontal de instalação e configuração.
 
 Antes de publicar:
 
-1. O link do site já aponta para o repositório oficial `https://github.com/p3drog4/CU`.
-2. Confirme se o pacote `chat-unificado-obs` já foi publicado no npm.
-3. Se o nome do pacote mudar, atualize o comando `npx` em todos os botões e textos.
-4. Ative GitHub Pages por GitHub Actions nas configurações do repositório.
-
-O site já não inclui o ZIP em Base64 nem orientações antigas para extrair ZIP e executar BAT. A instalação é apresentada via Node.js e `npx`.
+1. O botão GitHub deve apontar para `https://github.com/p3drog4/CU`.
+2. O comando de instalação deve ser `npx --yes --prefer-online github:p3drog4/CU`.
+3. Informe Node.js 22+ e Git como requisitos; o npm/npx vem com Node.js e o Git é usado para obter o repositório.
+4. Não apresentar instruções de publicação npm, NPM_TOKEN ou 2FA npm.
+5. Ative GitHub Pages por GitHub Actions nas configurações do repositório.

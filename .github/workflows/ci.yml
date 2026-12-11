@@ -20,5 +20,9 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Verificar sintaxe
         run: npm run check
-      - name: Conferir conteúdo do pacote npm
+      - name: Conferir pacote
         run: npm pack --dry-run
+      - name: Testar ajuda da CLI local
+        run: node ./bin/chat-unificado.js --help
+      - name: Testar comando npx direto pelo GitHub
+        run: npx --yes --prefer-online github:p3drog4/CU --help

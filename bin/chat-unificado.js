@@ -3,11 +3,11 @@
 import { spawn } from 'node:child_process';
 import process from 'node:process';
 
-const VERSION = '2.0.0';
+const VERSION = '2.0.1';
 const args = process.argv.slice(2);
 
 function printHelp() {
-  console.log(`\nChat Unificado para OBS v${VERSION}\n\nUso:\n  npx --yes chat-unificado-obs@latest [opções]\n\nOpções:\n  --port <número>  Usa outra porta (padrão: 8000)\n  --no-open        Não abre o painel automaticamente\n  --help           Mostra esta ajuda\n  --version        Mostra a versão\n\nDurante a execução, pressione CTRL+C para encerrar o servidor.\n`);
+  console.log(`\nChat Unificado para OBS v${VERSION}\n\nUso:\n  npx --yes --prefer-online github:p3drog4/CU [opções]\n\nOpções:\n  --port <número>  Usa outra porta (padrão: 8000)\n  --no-open        Não abre o painel automaticamente\n  --help           Mostra esta ajuda\n  --version        Mostra a versão\n\nDurante a execução, pressione CTRL+C para encerrar o servidor.\n`);
 }
 
 if (args.includes('--help') || args.includes('-h')) {
@@ -22,7 +22,7 @@ if (args.includes('--version') || args.includes('-v')) {
 const [major] = process.versions.node.split('.').map(Number);
 if (major < 22) {
   console.error('\nO Chat Unificado requer Node.js 22 ou superior.');
-  console.error('Instale uma versão LTS em https://nodejs.org/ e execute o comando novamente.\n');
+  console.error('Instale Node.js LTS e Git for Windows; depois execute o comando novamente.\n');
   process.exit(1);
 }
 
@@ -117,7 +117,7 @@ try {
 } catch (error) {
   console.error('\nNão foi possível iniciar o Chat Unificado.');
   if (error?.code === 'EADDRINUSE') {
-    console.error(`A porta ${port} já está em uso. Feche outra instância ou tente: npx --yes chat-unificado-obs@latest --port 8001`);
+    console.error(`A porta ${port} já está em uso. Feche outra instância ou tente: npx --yes --prefer-online github:p3drog4/CU --port 8001`);
   } else {
     console.error(error?.message || error);
   }

@@ -13,8 +13,8 @@ Obrigado pelo interesse em contribuir com o Chat Unificado.
 1. Crie uma branch a partir de `main`.
 2. Faça alterações pequenas e objetivas.
 3. Execute `npm run check`.
-4. Execute `npm pack --dry-run` e confira se somente os arquivos necessários serão publicados.
-5. Descreva o comportamento anterior, o comportamento esperado e como testou.
+4. Execute `npm pack --dry-run` e confira se o pacote contém apenas os arquivos necessários para a instalação via GitHub.
+5. Descreva o comportamento anterior, o comportamento esperado e como testou. Não adicione tokens, credenciais ou dependências de publicação npm.
 
 Não inclua `node_modules`, arquivos `.runtime`, tokens, credenciais ou configurações locais.
 

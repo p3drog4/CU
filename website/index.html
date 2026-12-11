@@ -202,9 +202,9 @@ body{display:flex;flex-direction:column;min-height:100dvh}
   <span class="eyebrow"><i class="dot"></i> INSTALAÇÃO SIMPLES · WINDOWS 10/11</span>
   <h1>Seu chat. Duas plataformas. <span>Uma tela.</span></h1>
   <p class="lead">Junte os comentários da Twitch e do YouTube em uma única fonte do OBS. Instale uma vez e controle os canais, os filtros e o visual pelo painel dentro do próprio OBS.</p>
-  <div class="actions"><button class="btn primary" type="button" data-copy="npx --yes chat-unificado-obs@latest">Copiar comando</button>
+  <div class="actions"><button class="btn primary" type="button" data-copy="npx --yes --prefer-online github:p3drog4/CU">Copiar comando</button>
 <a class="btn" href="https://github.com/p3drog4/CU" target="_blank" rel="noopener noreferrer">GitHub oficial ↗</a><button class="btn" type="button" data-go="1">Ver passo a passo <span aria-hidden="true">→</span></button></div>
-  <p class="fine">Requer Node.js 22 ou superior e conexão com a internet. O comando prepara e inicia o chat automaticamente.</p>
+  <p class="fine">Requer Node.js 22 ou superior, Git instalado e conexão com a internet. Não precisa de conta npm ou 2FA.</p>
  </div>
  <div class="hero-art"><svg viewBox="0 0 520 350" role="img" aria-label="Demonstração do chat unificado recebendo mensagens de Twitch e YouTube e exibindo-as no OBS">
   <defs><linearGradient id="g1" x1="0" x2="1"><stop stop-color="#a879ff"/><stop offset="1" stop-color="#50d8ef"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
@@ -226,15 +226,15 @@ body{display:flex;flex-direction:column;min-height:100dvh}
  <div class="section-head">
   <span class="kicker">ETAPA 1 · INSTALAÇÃO RÁPIDA</span>
   <h2>Um comando prepara tudo.</h2>
-  <p>Instale o Node.js uma única vez. Depois, copie o comando, cole no PowerShell e pressione Enter. O painel será aberto automaticamente.</p>
+  <p>Instale Node.js e Git uma única vez. Depois, copie o comando, cole no PowerShell e pressione Enter. O código vem diretamente do GitHub e o painel abre automaticamente.</p>
  </div>
  <div class="steps">
   <article class="step"><span class="num">01</span><h3>Instale o Node.js LTS</h3><p>Baixe e instale a versão LTS do Node.js. O npm e o npx serão incluídos automaticamente.</p><a class="code" href="https://nodejs.org/en/download/" target="_blank" rel="noopener noreferrer">nodejs.org · Baixar Node.js ↗</a></article>
-  <article class="step"><span class="num">02</span><h3>Abra o PowerShell</h3><p>No Windows, abra o menu Iniciar, digite PowerShell e execute o aplicativo. Não é necessário abrir como administrador.</p><div class="code">Windows → PowerShell</div></article>
-  <article class="step"><span class="num">03</span><h3>Copie e execute</h3><p>Cole o comando abaixo e pressione Enter. O npm baixa o pacote e inicia o servidor local.</p><button class="btn primary" type="button" data-copy="npx --yes chat-unificado-obs@latest">Copiar comando</button></article>
+  <article class="step"><span class="num">02</span><h3>Instale o Git e abra o PowerShell</h3><p>O Git permite que o npx obtenha o projeto diretamente do GitHub. Instale-o uma vez; depois abra o PowerShell pelo menu Iniciar.</p><a class="code" href="https://git-scm.com/download/win" target="_blank" rel="noopener noreferrer">git-scm.com · Baixar Git ↗</a></article>
+  <article class="step"><span class="num">03</span><h3>Copie e execute</h3><p>Cole o comando abaixo e pressione Enter. O npx usa o Git para baixar o projeto público e inicia o servidor local.</p><button class="btn primary" type="button" data-copy="npx --yes --prefer-online github:p3drog4/CU">Copiar comando</button></article>
  </div>
- <div class="callout"><span>⌘</span><div><b>Comando de instalação</b><div class="code">npx --yes chat-unificado-obs@latest</div><p style="margin:8px 0 0">Mantenha o PowerShell aberto durante a transmissão. Para encerrar o servidor, volte à janela e pressione <b>CTRL+C</b>.</p></div></div>
- <div class="callout"><span>i</span><div><b>Importante:</b> o código-fonte está no <a href="https://github.com/p3drog4/CU" target="_blank" rel="noopener noreferrer">GitHub oficial</a>. O comando de instalação ficará ativo depois que a primeira versão for publicada no npm.</div></div>
+ <div class="callout"><span>⌘</span><div><b>Comando de instalação</b><div class="code">npx --yes --prefer-online github:p3drog4/CU</div><p style="margin:8px 0 0">Mantenha o PowerShell aberto durante a transmissão. Para encerrar o servidor, volte à janela e pressione <b>CTRL+C</b>. O Git precisa estar instalado para baixar o código do GitHub.</p></div></div>
+ <div class="callout"><span>i</span><div><b>Importante:</b> o código-fonte está no <a href="https://github.com/p3drog4/CU" target="_blank" rel="noopener noreferrer">GitHub oficial</a>. A instalação é feita diretamente do GitHub. Não é necessário publicar no npm, criar conta npm ou configurar 2FA.</div></div>
 </div>
 </section>
 

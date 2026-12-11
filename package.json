@@ -1,7 +1,7 @@
 {
   "name": "chat-unificado-obs",
-  "version": "2.0.0",
-  "description": "Chat unificado Twitch + YouTube para OBS Studio, com servidor local e painel visual.",
+  "version": "2.0.1",
+  "description": "Chat unificado Twitch + YouTube para OBS Studio, distribuído diretamente pelo GitHub.",
   "type": "module",
   "bin": {
     "chat-unificado-obs": "./bin/chat-unificado.js"
@@ -27,7 +27,7 @@
     "type": "git",
     "url": "https://github.com/p3drog4/CU.git"
   },
-  "homepage": "https://github.com/p3drog4/CU#readme",
+  "homepage": "https://p3drog4.github.io/CU/",
   "bugs": {
     "url": "https://github.com/p3drog4/CU/issues"
   },

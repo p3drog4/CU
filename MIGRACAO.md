@@ -1,77 +1,62 @@
-# Migração e publicação — repositório p3drog4/CU
+# Distribuição direta pelo GitHub — p3drog4/CU
 
-Este pacote reúne o código da aplicação e a configuração para distribuir o comando `chat-unificado-obs` pelo npm. O repositório GitHub já existe: https://github.com/p3drog4/CU. **O pacote npm ainda não está publicado**, portanto o comando `npx` só funcionará depois da publicação.
+A distribuição oficial do Chat Unificado é feita diretamente pelo repositório público GitHub. Não é necessário publicar o pacote no npm, criar conta npm, configurar `NPM_TOKEN` ou usar 2FA no npm.
 
-## 1. Identidades oficiais
+## Comando de instalação
 
-- Repositório GitHub: https://github.com/p3drog4/CU
-- URL Git: https://github.com/p3drog4/CU.git
-- Nome de pacote npm pretendido: `chat-unificado-obs` (disponibilidade ainda precisa ser conferida no npm).
-- Comando pretendido: `npx --yes chat-unificado-obs@latest`
-
-O nome do repositório (`CU`) e o nome do pacote npm (`chat-unificado-obs`) são independentes.
-
-## 2. Enviar os arquivos para o repositório existente
-
-1. Extraia este pacote ZIP em uma pasta.
-2. Clone o repositório existente: `git clone https://github.com/p3drog4/CU.git`.
-3. Copie **todo o conteúdo** desta pasta extraída para dentro da pasta `CU` clonada, incluindo a pasta oculta `.github`. Substitua os arquivos de documentação/configuração que já existirem. Preserve a pasta `.git` criada pelo `git clone`; não copie nem apague uma pasta `.git` da distribuição.
-4. Abra um terminal na pasta clonada e execute:
+Requisitos: Node.js 22 ou superior, Git instalado e conexão com a internet.
 
 ```powershell
-npm install
-npm run check
-npm pack --dry-run
-git status
-git add .
-git commit -m "Adicionar aplicação Chat Unificado"
-git push origin main
+npx --yes --prefer-online github:p3drog4/CU
 ```
 
-O `npm install` cria o `package-lock.json` com as resoluções reais do registry no seu ambiente. Inclua esse arquivo no commit. Não gere lockfile manualmente.
+No Windows, instale Git for Windows em https://git-scm.com/download/win caso o comando `git` não esteja disponível. O `npx` usa o Git para clonar o repositório público, preparar as dependências e executar o bin `chat-unificado-obs`.
 
-## 3. Confirmar o nome no npm e publicar
+## O que acontece
 
-Antes de publicar, verifique se `chat-unificado-obs` está disponível no npm. Se estiver ocupado, escolha outro nome e atualize `package.json`, README, website e comando de instalação.
+1. O `npx` obtém o repositório `p3drog4/CU` usando Git.
+2. O npm instala as dependências descritas no `package.json`.
+3. O comando `bin/chat-unificado.js` inicia `src/server.mjs`.
+4. O painel abre em `http://127.0.0.1:8000/?painel`.
+5. A fonte do OBS usa `http://127.0.0.1:8000/?obs`.
+6. A janela do terminal deve permanecer aberta durante a transmissão. `CTRL+C` encerra o servidor.
 
-Depois, crie/autentique sua conta npm e publique a primeira versão:
+## Opções
 
 ```powershell
-npm login
-npm publish --access public
+npx --yes --prefer-online github:p3drog4/CU --help
+npx --yes --prefer-online github:p3drog4/CU --no-open
+npx --yes --prefer-online github:p3drog4/CU --port 8001
 ```
 
-A publicação só deve ser considerada concluída quando a página `https://www.npmjs.com/package/chat-unificado-obs` estiver acessível e o teste abaixo funcionar em uma pasta limpa:
+## Atualização
 
-```powershell
-npx --yes chat-unificado-obs@latest
-```
+Encerre o servidor atual com `CTRL+C` e execute novamente `npx --yes --prefer-online github:p3drog4/CU`. Para uma instalação reprodutível em versão marcada, use `npx --yes --prefer-online github:p3drog4/CU#v2.0.1` depois que a tag correspondente for criada.
 
-## 4. Configurar publicações futuras pelo GitHub Actions
+## Arquivos e fluxos
 
-O workflow `.github/workflows/publish-npm.yml` está preparado para publicar quando uma GitHub Release for criada. Configure o segredo `NPM_TOKEN` no repositório `p3drog4/CU` com uma credencial de publicação npm apropriada. Teste o workflow antes de depender dele para releases públicas.
+- `bin/chat-unificado.js`: comando CLI.
+- `src/server.mjs`: servidor HTTP/WebSocket e captura do YouTube.
+- `public/chat-unificado.html`: painel e overlay.
+- `website/index.html`: apresentação e instruções de instalação.
+- `.github/workflows/ci.yml`: verificações automáticas, incluindo teste do especificador GitHub.
+- `.github/workflows/pages.yml`: publicação do site.
 
-Para cada versão: atualize `version` no `package.json`, registre mudanças no `CHANGELOG.md`, faça push, crie uma tag correspondente (por exemplo `v2.0.1`) e publique a release.
+O workflow de publicação npm foi removido intencionalmente. Não configure segredo `NPM_TOKEN`.
 
-## 5. Publicar o site pelo GitHub Pages
+## Testes antes de divulgar
 
-Em `Settings → Pages`, selecione publicação por GitHub Actions. O workflow `pages.yml` publica o conteúdo de `website/`. O botão GitHub do site já aponta para `https://github.com/p3drog4/CU`.
-
-## 6. Testes obrigatórios antes de divulgar
-
-- [ ] Instalação via `npx` em um Windows limpo com Node.js 22 ou superior.
-- [ ] Painel abre automaticamente.
-- [ ] Painel e fonte Navegador do OBS carregam o HTML local.
+- [ ] Workflow de verificações verde.
+- [ ] Instalação via npx GitHub em Windows com Node.js 22+ e Git.
+- [ ] Painel e fonte OBS carregam.
 - [ ] Twitch recebe mensagens.
-- [ ] YouTube conecta e recebe mensagens em uma live pública.
-- [ ] Filtros de bots/comandos funcionam.
-- [ ] Estilos, membros, presets, CSS e efeitos continuam funcionando.
+- [ ] YouTube conecta e recebe mensagens em live pública.
+- [ ] Filtros, estilos, membros e CSS funcionam.
 - [ ] `CTRL+C` encerra o servidor.
-- [ ] O pacote npm pode ser executado em uma pasta limpa.
+- [ ] Site GitHub Pages apresenta o comando correto.
 
-## 7. Avisos
+## Avisos
 
-- Não publique `.env`, tokens, credenciais, logs privados, `node_modules` ou dados locais.
-- A captura do YouTube usa `youtube-chat-next`, que depende de interfaces internas não oficiais do YouTube e pode exigir manutenção quando a plataforma mudar.
-- O servidor deve permanecer vinculado a `127.0.0.1`; não o exponha à rede sem controles adicionais.
-- O nome npm ainda não foi confirmado como disponível.
+- A captura do YouTube depende de uma biblioteca não oficial e pode exigir manutenção se o YouTube mudar sua interface interna.
+- O servidor permanece restrito a `127.0.0.1`.
+- Não publique tokens, credenciais, logs privados ou arquivos de configuração locais.
