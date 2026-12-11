@@ -1,9 +1,8 @@
 # Site do Chat Unificado
 
-Este diretório é publicado pelo GitHub Pages.
+A página inicial apresenta duas edições independentes:
 
-- Mantenha o layout e a navegação horizontal existentes.
-- O comando de instalação oficial deve ser `irm https://raw.githubusercontent.com/p3drog4/CU/main/install.ps1 | iex`.
-- Requisito do usuário final: Node.js 22 ou superior e conexão com a internet. Git não é necessário.
-- O instalador PowerShell é mantido na raiz do repositório em `install.ps1`.
-- Não incluir instruções de ZIP manual, BAT, `npx github:`, publicação npm ou NPM_TOKEN.
+- `index.html`: escolha entre a versão completa Twitch + YouTube (instalação local) e a versão leve Twitch.
+- `chat_twitch.html`: edição estática baseada no HTML original, conectada diretamente ao IRC WebSocket da Twitch; não utiliza servidor local nem dependências Node.js.
+
+O GitHub Pages publica os dois arquivos sob `https://p3drog4.github.io/CU/`. A URL da edição Twitch é `https://p3drog4.github.io/CU/chat_twitch.html`.

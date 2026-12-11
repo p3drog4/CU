@@ -184,6 +184,41 @@ body{display:flex;flex-direction:column;min-height:100dvh}
   .deck-slide.hero .hero-art svg{max-height:27dvh}
 }
 
+
+/* Seletor das duas edições: versão completa e Twitch independente */
+.deck-slide.choose-hero{
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ gap:clamp(12px,2vh,22px);padding:22px 24px;text-align:center;
+}
+.deck-slide.choose-hero>.choose-intro{width:min(900px,100%);max-width:900px;justify-self:center;margin:0 auto}
+.choose-intro h1{max-width:850px;margin:12px auto;font-size:clamp(30px,4.1vw,52px)}
+.choose-intro .lead{max-width:760px;margin:0 auto;font-size:clamp(13px,1.35vw,16px)}
+.edition-grid{width:min(940px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:left}
+.edition-card{min-width:0;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:17px;background:linear-gradient(155deg,#171b2b,#10131e);box-shadow:0 16px 45px #0005}
+.edition-full{border-color:#9b78ff66;background:linear-gradient(150deg,#211b38,#111521 72%)}
+.edition-twitch{border-color:#55d5ee44;background:linear-gradient(150deg,#142633,#10151e 72%)}
+.edition-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.edition-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#9b78ff24;color:#d9caff;font-weight:900;border:1px solid #9b78ff66}
+.edition-full-icon{font-size:11px;letter-spacing:-.04em}
+.twitch-icon{background:#9146ff24;border-color:#9146ff88;color:#d5baff}
+.edition-label{font-size:10px;font-weight:850;letter-spacing:.14em;color:var(--cyan)}
+.edition-card h2{font-size:clamp(19px,2vw,25px);margin:12px 0 5px;letter-spacing:-.03em}
+.edition-card p{margin:0;color:var(--mut);font-size:13px;line-height:1.45;max-width:500px}
+.edition-card ul{margin:12px 0 16px;padding-left:18px;color:#dce1f2;font-size:12px;line-height:1.8}
+.edition-card .btn{margin-top:auto;min-height:42px}
+.edition-card small{margin-top:9px;color:var(--mut);font-size:10px;line-height:1.35}
+.choose-foot{margin:0;color:var(--mut);font-size:11px;text-align:center}
+@media(max-width:780px){
+ .deck-slide.choose-hero{overflow-y:auto;justify-content:flex-start;padding:16px 12px;gap:12px}
+ .edition-grid{grid-template-columns:1fr;max-width:560px;gap:10px}
+ .edition-card{padding:14px}
+ .edition-card ul{margin:8px 0 10px;line-height:1.55}
+ .choose-intro h1{font-size:clamp(25px,7vw,38px)}
+ .choose-intro .lead{font-size:12px}
+ .edition-card p{font-size:12px}
+ .edition-card small{font-size:9px}
+}
+
 </style>
 </head>
 <body>
@@ -197,34 +232,37 @@ body{display:flex;flex-direction:column;min-height:100dvh}
 </nav>
 <main class="deck" id="deck" aria-label="Apresentação de instalação">
 <div class="deck-track" id="deckTrack">
-<section class="wrap hero">
- <div>
-  <span class="eyebrow"><i class="dot"></i> INSTALAÇÃO SIMPLES · WINDOWS 10/11</span>
-  <h1>Seu chat. Duas plataformas. <span>Uma tela.</span></h1>
-  <p class="lead">Junte os comentários da Twitch e do YouTube em uma única fonte do OBS. Instale uma vez e controle os canais, os filtros e o visual pelo painel dentro do próprio OBS.</p>
-  <div class="actions"><button class="btn primary" type="button" data-copy="irm https://raw.githubusercontent.com/p3drog4/CU/main/install.ps1 | iex">Copiar comando</button>
-<a class="btn" href="https://github.com/p3drog4/CU" target="_blank" rel="noopener noreferrer">GitHub oficial ↗</a><button class="btn" type="button" data-go="1">Ver passo a passo <span aria-hidden="true">→</span></button></div>
-  <p class="fine">Requer Windows 10/11, Node.js 22 ou superior e conexão com a internet. Não precisa instalar Git, criar conta npm ou configurar 2FA.</p>
+<section class="wrap hero choose-hero">
+ <div class="choose-intro">
+  <span class="eyebrow"><i class="dot"></i> CHAT PARA OBS STUDIO</span>
+  <h1>Escolha sua versão do <span>Chat Unificado.</span></h1>
+  <p class="lead">Você pode usar a versão completa com Twitch e YouTube ou abrir uma versão leve, somente Twitch, sem instalar nada.</p>
  </div>
- <div class="hero-art"><svg viewBox="0 0 520 350" role="img" aria-label="Demonstração do chat unificado recebendo mensagens de Twitch e YouTube e exibindo-as no OBS">
-  <defs><linearGradient id="g1" x1="0" x2="1"><stop stop-color="#a879ff"/><stop offset="1" stop-color="#50d8ef"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-  <rect x="13" y="14" width="494" height="322" rx="18" fill="#0b0e18" stroke="#343951"/>
-  <rect x="28" y="29" width="464" height="31" rx="8" fill="#181d2d"/><circle cx="44" cy="44" r="4" fill="#ff6e91"/><circle cx="58" cy="44" r="4" fill="#ffc86b"/><circle cx="72" cy="44" r="4" fill="#5bd3a4"/><text x="91" y="48" font-size="10" fill="#c7cde0" font-weight="700">CHAT UNIFICADO · OBS</text>
-  <rect x="28" y="75" width="122" height="38" rx="9" fill="#7045bd" fill-opacity=".22" stroke="#a879ff"/><text x="89" y="91" font-size="10" fill="#cdbbff" text-anchor="middle" font-weight="700">TWITCH</text><text x="89" y="103" font-size="8" fill="#a9adc3" text-anchor="middle">captura de chat</text>
-  <rect x="164" y="75" width="122" height="38" rx="9" fill="#e34b61" fill-opacity=".13" stroke="#ff687b"/><text x="225" y="91" font-size="10" fill="#ff9eae" text-anchor="middle" font-weight="700">YOUTUBE</text><text x="225" y="103" font-size="8" fill="#a9adc3" text-anchor="middle">captura local</text>
-  <path d="M150 94H320M286 94H320" stroke="url(#g1)" stroke-width="2"/><path d="m314 88 7 6-7 6" fill="none" stroke="#65d8eb" stroke-width="2"/>
-  <rect x="330" y="75" width="147" height="38" rx="9" fill="#50d8ef" fill-opacity=".1" stroke="#50d8ef"/><text x="403" y="91" font-size="10" fill="#9beafa" text-anchor="middle" font-weight="700">OBS STUDIO</text><text x="403" y="103" font-size="8" fill="#a9adc3" text-anchor="middle">uma fonte de navegador</text>
-  <g transform="translate(44 137)"><rect width="432" height="49" rx="9" fill="#24283a" stroke="#6d668f"/><rect width="4" height="49" rx="2" fill="#a879ff"/><text x="16" y="19" font-size="11" fill="#cdbbff" font-weight="700">ana_live</text><text x="16" y="35" font-size="11" fill="#f0f2fa">Boa noite, chat! 💜</text></g>
-  <g transform="translate(44 196)"><rect width="432" height="49" rx="9" fill="#24283a" stroke="#3e9fb0"/><rect width="4" height="49" rx="2" fill="#50d8ef"/><text x="16" y="19" font-size="11" fill="#9beafa" font-weight="700">lucas</text><text x="16" y="35" font-size="11" fill="#f0f2fa">Cheguei pelo YouTube!</text></g>
-  <g transform="translate(44 255)"><rect width="432" height="49" rx="9" fill="#24283a" stroke="#6d668f"/><rect width="4" height="49" rx="2" fill="#a879ff"/><text x="16" y="19" font-size="11" fill="#cdbbff" font-weight="700">maria</text><text x="16" y="35" font-size="11" fill="#f0f2fa">Esse layout ficou lindo!</text></g>
-  <path d="M44 319H476" stroke="url(#g1)" stroke-width="2" filter="url(#glow)"/>
- </svg></div>
+ <div class="edition-grid">
+  <article class="edition-card edition-full">
+   <div class="edition-top"><span class="edition-icon edition-full-icon">T+Y</span><span class="edition-label">VERSÃO COMPLETA</span></div>
+   <h2>Twitch + YouTube</h2>
+   <p>Junta os comentários das duas plataformas em uma única fonte do OBS, com filtros, efeitos e personalização pelo painel.</p>
+   <ul><li>Twitch e YouTube juntos</li><li>Servidor local com instalação automática</li><li>Controle completo pelo OBS</li></ul>
+   <button class="btn primary" type="button" data-go="1">Instalar versão completa <span aria-hidden="true">→</span></button>
+   <small>Requer Node.js 22+ e Windows 10/11. O instalador prepara o restante.</small>
+  </article>
+  <article class="edition-card edition-twitch">
+   <div class="edition-top"><span class="edition-icon twitch-icon">T</span><span class="edition-label">VERSÃO LEVE</span></div>
+   <h2>Somente Twitch</h2>
+   <p>Use o HTML original, conectado diretamente ao chat da Twitch. Ideal para quem não precisa do YouTube.</p>
+   <ul><li>Sem Node.js ou Git</li><li>Sem PowerShell ou servidor local</li><li>Abre direto no navegador e no OBS</li></ul>
+   <a class="btn" href="./chat_twitch.html" download="chat_twitch.html">Baixar ferramenta <span aria-hidden="true">↓</span></a>
+   <small>Requer apenas internet e OBS Studio. A conexão é feita diretamente com a Twitch.</small>
+  </article>
+ </div>
+ <p class="choose-foot">As duas versões são independentes. Escolha conforme as plataformas que você usa.</p>
 </section>
 
 <section class="section" id="instalar">
 <div class="wrap">
  <div class="section-head">
-  <span class="kicker">ETAPA 1 · INSTALAÇÃO RÁPIDA</span>
+  <span class="kicker">VERSÃO COMPLETA · INSTALAÇÃO RÁPIDA</span>
   <h2>Um comando prepara tudo.</h2>
   <p>Instale o Node.js uma única vez. Depois, abra o PowerShell, copie o comando e pressione Enter. O instalador baixa o projeto diretamente do GitHub, prepara as dependências e abre o painel automaticamente. Não é necessário instalar Git.</p>
  </div>
@@ -239,7 +277,7 @@ body{display:flex;flex-direction:column;min-height:100dvh}
 </section>
 
 <section class="section"><div class="wrap">
- <div class="section-head"><span class="kicker">ETAPA 1 · CONFIGURAR O OBS</span><h2>Adicione o painel e a fonte uma única vez.</h2><p>Depois de executar o comando, o instalador abre uma nova janela do PowerShell com o servidor e abre o painel no navegador. Mantenha a janela do servidor aberta enquanto configura o OBS e durante a transmissão.</p></div>
+ <div class="section-head"><span class="kicker">VERSÃO COMPLETA · CONFIGURAR O OBS</span><h2>Adicione o painel e a fonte uma única vez.</h2><p>Depois de executar o comando, o instalador abre uma nova janela do PowerShell com o servidor e abre o painel no navegador. Mantenha a janela do servidor aberta enquanto configura o OBS e durante a transmissão.</p></div>
  <div class="obs-grid">
   <article class="obs-card"><h3>1. Painel de controle</h3><p>No OBS, abra <b>Exibir → Docas → Docas de navegador personalizadas</b>. Crie uma doca com o nome “Chat Unificado”.</p>
    <svg viewBox="0 0 430 150" role="img" aria-label="Demonstração de uma doca personalizada do OBS com o painel Chat Unificado"><rect x="8" y="8" width="414" height="134" rx="9" fill="#171d2b" stroke="#434d67"/><rect x="8" y="8" width="414" height="26" rx="9" fill="#222b3e"/><circle cx="23" cy="21" r="4" fill="#a879ff"/><text x="36" y="24" fill="#dce1f0" font-size="10">Docas de navegador personalizadas</text><text x="23" y="52" fill="#aeb8d0" font-size="9">Nome da doca</text><rect x="23" y="59" width="130" height="23" rx="4" fill="#0c111d" stroke="#8f70ff"/><text x="32" y="74" fill="#f3f5ff" font-size="10">Chat Unificado</text><text x="170" y="52" fill="#aeb8d0" font-size="9">URL</text><rect x="170" y="59" width="236" height="23" rx="4" fill="#0c111d" stroke="#8f70ff"/><text x="179" y="74" fill="#c7c4ff" font-size="9">127.0.0.1:8000/?painel</text><rect x="325" y="101" width="81" height="25" rx="5" fill="#7254cf"/><text x="365" y="117" fill="#fff" font-size="9" text-anchor="middle" font-weight="700">Aplicar</text></svg>
@@ -305,4 +343,5 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
 })();
 
 </script>
+<!-- Versão leve: website/chat_twitch.html -->
 </body></html>
