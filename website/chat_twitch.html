@@ -175,8 +175,7 @@ body.painel .stage{display:none}body.painel .w{display:block;max-width:none}body
  <div class="stage" id="stage"><div id="output"></div></div>
  <div class="ctl">
   <div class="bar">
-   <button id="demo" type="button" aria-pressed="true">Teste: ligado</button><span class="sp"></span>
-   <button id="live" type="button">Conectar</button><button id="copy" type="button" class="pri">Copiar URL</button>
+   <span class="sp"></span><button id="live" type="button" class="pri">Conectar</button>
   </div>
   <div class="tabs">
    <div class="tablist" role="tablist" aria-label="Configurações">
@@ -214,7 +213,7 @@ body.painel .stage{display:none}body.painel .w{display:block;max-width:none}body
     <section class="grp"><span class="gl">CSS personalizado</span><textarea data-k="css" aria-label="CSS personalizado" placeholder="Seletores: #output .msg, .name, .text, .twitch"></textarea></section>
    </div>
   </div>
-  <div class="foot"><input id="out" type="text" readonly aria-label="URL para o OBS"><div id="status" role="status"></div><div id="link" class="hnt" role="status"></div></div>
+  <div class="foot"><div id="status" role="status"></div><div id="link" class="hnt" role="status"></div></div>
  </div>
 </div>
 <dialog id="guide" aria-labelledby="gt" tabindex="-1">
@@ -279,16 +278,15 @@ body.painel .stage{display:none}body.painel .w{display:block;max-width:none}body
     <span class="lbl">Link da fonte do OBS</span>
     <div class="pw"><input type="text" readonly data-lkv="obs" aria-label="Link da fonte do OBS" spellcheck="false"><button type="button" class="pri" data-copyfrom>Copiar</button></div>
     <p class="gh">Só o final, logo depois do <code>.html</code>, sem nenhum outro parâmetro antes: <button type="button" class="cp" data-copy="?obs" title="Clique para copiar">?obs</button></p>
-    <div class="gw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4.5M12 17.5v.01"/></svg><span>A URL da fonte deve terminar <b>só em ?obs</b>. Uma URL com <code>?tw=…</code> (a de Copiar URL) fica fixa e não acompanha o painel.</span></div>
+    <div class="gw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4.5M12 17.5v.01"/></svg><span>Use o link <code>?obs</code> apenas para criar a fonte do OBS. Depois disso, as alterações feitas no painel são enviadas automaticamente para a fonte; não é necessário gerar URLs personalizadas.</span></div>
    </section>
 
    <section class="gs" role="group" aria-roledescription="slide" aria-label="Passo 3 de 3" data-t="Conectar e personalizar">
     <div class="gart"><svg viewBox="0 0 320 160" role="img" aria-label="Painel com o campo Canal da Twitch e o botão Conectar destacados e a linha de status Fonte do OBS conectada">
      <rect class="wn" x="4" y="4" width="312" height="152" rx="8"/>
-     <rect class="fd" x="12" y="11" width="62" height="18" rx="4"/><text class="tx" x="43" y="23" font-size="7.5" text-anchor="middle">Teste: ligado</text>
-     <rect class="hl" x="184" y="11" width="54" height="18" rx="4"/><text class="tx" x="211" y="23" font-size="7.5" font-weight="700" text-anchor="middle">Conectar</text>
-     <rect class="fd" x="244" y="11" width="64" height="18" rx="4"/><text class="tx" x="276" y="23" font-size="7.5" text-anchor="middle">Copiar URL</text>
-     <g><circle class="sd" cx="184" cy="11" r="5.5"/><text class="on" x="184" y="13.7" font-size="7.5" font-weight="700" text-anchor="middle">2</text></g>
+     <text class="tx" x="18" y="23" font-size="8" font-weight="700">CHAT TWITCH</text>
+     <rect class="hl" x="244" y="11" width="64" height="18" rx="4"/><text class="tx" x="276" y="23" font-size="7.5" font-weight="700" text-anchor="middle">Conectar</text>
+     <g><circle class="sd" cx="244" cy="11" r="5.5"/><text class="on" x="244" y="13.7" font-size="7.5" font-weight="700" text-anchor="middle">2</text></g>
      <line class="ln" x1="4" y1="52" x2="316" y2="52"/>
      <text class="tx" x="43" y="45" font-size="8" font-weight="700" text-anchor="middle">Fontes</text><rect class="sd" x="4" y="50" width="78" height="2"/>
      <text class="tm" x="121" y="45" font-size="8" text-anchor="middle">Visual</text><text class="tm" x="199" y="45" font-size="8" text-anchor="middle">Membros</text><text class="tm" x="277" y="45" font-size="8" text-anchor="middle">Avançado</text>
@@ -299,7 +297,7 @@ body.painel .stage{display:none}body.painel .w{display:block;max-width:none}body
     </svg></div>
     <h3><span class="gn">3</span>Conectar e personalizar</h3>
     <p>No painel, digite o nome ou link do canal da <b>Twitch</b> e clique em <b>Conectar</b>. Depois personalize cores, balões, efeitos, filtros e destaques. As alterações aparecem na fonte do OBS automaticamente.</p>
-    <div class="gw soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.5v.01"/></svg><span>Se não sincronizar, confira se o painel termina em <code>?painel</code> e a fonte em <code>?obs</code>, usando o mesmo endereço base.</span></div>
+    <div class="gw soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.5v.01"/></svg><span>Se não sincronizar, confira se o painel termina em <code>?painel</code> e a fonte em <code>?obs</code>, usando o mesmo arquivo. <b>Quando terminar de configurar os dois no OBS, você pode fechar o navegador externo:</b> o painel continuará disponível na doca do OBS.</span></div>
    </section>
 
   </div></div>
@@ -325,11 +323,11 @@ const MEMS=['brilho','borda','faixa','fundo','nome'];
 const memList=v=>[...new Set(String(v==null?'':v).split(/[,\s]+/).filter(x=>MEMS.includes(x)))];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const status=t=>{$('status').textContent=t};
-const load=()=>{try{return JSON.parse(localStorage.getItem('chatu')||'{}')}catch{return{}}};
+const STORAGE_KEY='chat-twitch-lite-settings-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')}catch{return{}}};
 const PAINEL=/painel/i.test(location.search+location.hash),HASP=P.has('tw');
 const SRC=!PAINEL&&(HASP||P.has('obs')||/obs/i.test(location.hash)||!!window.obsstudio);
-let realUrl='';
-let S={...D,...(HASP?{}:load()),...Object.fromEntries([...P].filter(([k])=>k in D))},gen=0,ws=null,demoTimer=null,tickN=0,bc=null;
+let S={...D,...(HASP?{}:load()),...Object.fromEntries([...P].filter(([k])=>k in D))},gen=0,ws=null,bc=null;
 S.mem=memList(S.mem).join(',');
 try{bc=new BroadcastChannel('chatu-v1')}catch{}
 
@@ -397,27 +395,13 @@ function twitch(ch,g){
 }
 function stopAll(){gen++;if(ws){ws.onclose=null;ws.close();ws=null}}
 function connect(c){
-  stopAll();setDemo(false);const g=gen;chat.innerHTML='';
+  stopAll();const g=gen;chat.innerHTML='';
   if(c.tw)twitch(c.tw.trim(),g);else status('Twitch: informe o nome do canal.');
 }
-function setDemo(on){
-  clearInterval(demoTimer);demoTimer=null;
-  if(on){
-   const L=[{plataforma:'twitch',usuario:'Mari',cor:'#ff7ac6',mensagem:'Boa noite, chat! Kappa',emotes:[{inicio:17,fim:21,url:'https://static-cdn.jtvnw.net/emoticons/v2/25/default/dark/1.0'}],membro:true,emblemas:[{tipo:'sub',rotulo:'Sub'}]},
-    {plataforma:'twitch',usuario:'ModBot',cor:'#2fb344',mensagem:'Lembrem das regras do chat',emblemas:[{tipo:'mod',rotulo:'Mod'}]},
-    {plataforma:'twitch',usuario:'pedrao',cor:'#3ab0ff',mensagem:'kkkkk essa foi boa'},
-    {plataforma:'twitch',usuario:'Lu',mensagem:'Primeira vez por aqui, gostei'}];
-   const tick=()=>{const {plataforma,...o}=L[tickN++%L.length];emit(norm(plataforma,{...o,demo:true}))};
-   tick();tick();demoTimer=setInterval(tick,1800);
-  }else chat.querySelectorAll('[data-demo]').forEach(e=>e.remove());
-  const b=$('demo');b.textContent='Teste: '+(on?'ligado':'desligado');b.setAttribute('aria-pressed',on);
-  status(on?'Mensagens de teste ativas':'Mensagens de teste desativadas');
-}
-const url=c=>{const q=new URLSearchParams();Object.keys(D).forEach(k=>{if(c[k]!==D[k])q.set(k,c[k])});if(!q.toString())q.set('obs','1');return location.href.split(/[?#]/)[0]+'?'+q};
 function dim(){const u={c1:S.fx!=='nenhum',c2:!['nenhum','fio'].includes(S.fx),spd:['neon','varredura','pulso','aurora'].includes(S.fx),bw:S.fx!=='nenhum'||memList(S.mem).includes('borda'),mc:memList(S.mem).length>0,ry:S.tilt==='1',rx:S.tilt==='1',fit:S.tilt==='1'};
   document.querySelectorAll('[data-use]').forEach(e=>{const on=u[e.dataset.use];e.style.opacity=on?'':'.4';e.title=on?'':'Sem efeito com a escolha atual'})}
 async function copyText(t){try{await navigator.clipboard.writeText(t)}catch{try{const d=$('guide').open?$('guide'):document.body,a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';d.append(a);a.select();document.execCommand('copy');a.remove()}catch{}}}
-function sync(){applyStyle(S);dim();realUrl=url(S);$('out').value=realUrl;try{localStorage.setItem('chatu',JSON.stringify(S))}catch{}try{bc&&bc.postMessage(S)}catch{}}
+function sync(){applyStyle(S);dim();try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S))}catch{}try{bc&&bc.postMessage(S)}catch{}}
 function paint(){document.querySelectorAll('[data-k]').forEach(el=>{const v=S[el.dataset.k];
   if(el.classList.contains('chips'))el.querySelectorAll('button').forEach(b=>{const multi=el.dataset.multi,L=multi?memList(v):[],on=multi?(b.dataset.v==='nenhum'?!L.length:L.includes(b.dataset.v)):b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
   else if(el.type==='checkbox')el.checked=v==='1';else{el.value=v;el._rf&&el._rf()}})}
@@ -497,13 +481,12 @@ if(SRC){ /* fonte do OBS: só o chat */
    view.addEventListener('pointerup',fim);view.addEventListener('pointercancel',fim);
    view.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault()}},true);
    $('helpBtn').onclick=()=>{reset();dlg.showModal();dlg.focus({preventScroll:true})};$('gclose').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};go(0,true)}
-  $('demo').onclick=()=>setDemo(!demoTimer);$('live').onclick=()=>connect(S);
-  $('copy').onclick=()=>copyText(realUrl).then(()=>status('URL completa copiada. Cole na Fonte de Navegador do OBS.'));
-  paint();sync();setDemo(true);
+  $('live').onclick=()=>connect(S);
+  paint();sync();
   {let hb=null,vista=0,fixa=false;const t0=Date.now();try{hb=new BroadcastChannel('chatu-hb')}catch{}
-   const show=()=>{$('link').textContent=!hb?'Este navegador não permite ligar o painel à fonte. Use Copiar URL.'
-    :Date.now()-vista<5000?(fixa?'Fonte do OBS encontrada, mas ela usa uma URL fixa (com ?tw=...) e não acompanha o painel. Troque a URL da fonte para terminar só em ?obs.':'Fonte do OBS conectada: os ajustes aparecem nela na hora.')
-    :Date.now()-t0<3000?'Procurando a fonte do OBS...':'Nenhuma fonte do OBS está ouvindo este painel. A URL da fonte deve terminar só em ?obs. Se já termina assim e continua sem responder, use Copiar URL.'};
+   const show=()=>{$('link').textContent=!hb?'Este navegador não permite sincronizar o painel com a fonte. Confira se os dois endereços foram adicionados dentro do OBS.'
+    :Date.now()-vista<5000?(fixa?'Fonte do OBS encontrada. Para sincronizar os ajustes, use a URL terminada apenas em ?obs.':'Fonte do OBS conectada: os ajustes aparecem nela na hora.')
+    :Date.now()-t0<3000?'Procurando a fonte do OBS...':'Nenhuma fonte do OBS está ouvindo este painel. Confira se a URL da fonte termina apenas em ?obs.'};
    if(hb){hb.onmessage=e=>{if(e.data&&typeof e.data==='object'){vista=Date.now();fixa=!!e.data.fixa;show()}};hb.postMessage('ping');setInterval(()=>{hb.postMessage('ping');show()},2000)}
    show()}
 }
