@@ -1,70 +1,77 @@
-# Checklist de publicação GitHub + npm
+# Migração e publicação — repositório p3drog4/CU
 
-Este pacote está preparado para ser publicado, mas ainda não está publicado. Não divulgue o comando `npx` como funcional até concluir o checklist abaixo.
+Este pacote reúne o código da aplicação e a configuração para distribuir o comando `chat-unificado-obs` pelo npm. O repositório GitHub já existe: https://github.com/p3drog4/CU. **O pacote npm ainda não está publicado**, portanto o comando `npx` só funcionará depois da publicação.
 
-## 1. Identidade do repositório
+## 1. Identidades oficiais
 
-- [ ] Criar um repositório público `chat-unificado-obs` no GitHub.
-- [ ] Substituir `SEU_USUARIO` em `package.json` e `README.md`.
-- [ ] Substituir `SEU_USUARIO` no botão GitHub de `website/index.html`.
-- [ ] Confirmar a titularidade/direito de distribuição do código e manter/ajustar a licença MIT.
-- [ ] Verificar disponibilidade do nome `chat-unificado-obs` no npm. Se estiver ocupado, alterar o nome em `package.json`, no README e no site.
+- Repositório GitHub: https://github.com/p3drog4/CU
+- URL Git: https://github.com/p3drog4/CU.git
+- Nome de pacote npm pretendido: `chat-unificado-obs` (disponibilidade ainda precisa ser conferida no npm).
+- Comando pretendido: `npx --yes chat-unificado-obs@latest`
 
-## 2. Primeiro envio ao GitHub
+O nome do repositório (`CU`) e o nome do pacote npm (`chat-unificado-obs`) são independentes.
 
-Na pasta raiz deste projeto:
+## 2. Enviar os arquivos para o repositório existente
 
-```bash
-git init
-git add .
-git commit -m "Preparar primeira versão pública"
-git branch -M main
-git remote add origin https://github.com/SEU_USUARIO/chat-unificado-obs.git
-git push -u origin main
-```
+1. Extraia este pacote ZIP em uma pasta.
+2. Clone o repositório existente: `git clone https://github.com/p3drog4/CU.git`.
+3. Copie **todo o conteúdo** desta pasta extraída para dentro da pasta `CU` clonada, incluindo a pasta oculta `.github`. Substitua os arquivos de documentação/configuração que já existirem. Preserve a pasta `.git` criada pelo `git clone`; não copie nem apague uma pasta `.git` da distribuição.
+4. Abra um terminal na pasta clonada e execute:
 
-## 3. Testar e publicar no npm
-
-Instale Node.js 22 ou superior, depois execute:
-
-```bash
+```powershell
 npm install
 npm run check
 npm pack --dry-run
+git status
+git add .
+git commit -m "Adicionar aplicação Chat Unificado"
+git push origin main
+```
+
+O `npm install` cria o `package-lock.json` com as resoluções reais do registry no seu ambiente. Inclua esse arquivo no commit. Não gere lockfile manualmente.
+
+## 3. Confirmar o nome no npm e publicar
+
+Antes de publicar, verifique se `chat-unificado-obs` está disponível no npm. Se estiver ocupado, escolha outro nome e atualize `package.json`, README, website e comando de instalação.
+
+Depois, crie/autentique sua conta npm e publique a primeira versão:
+
+```powershell
 npm login
 npm publish --access public
 ```
 
-O `npm install` gera o `package-lock.json` local, que deve ser adicionado ao Git antes de uma release estável. O ambiente de construção deste ZIP não teve acesso ao registry npm; por isso, não foi criado um lockfile inventado ou incompleto.
-
-Depois de confirmar que o pacote aparece no npm, teste em uma pasta limpa:
+A publicação só deve ser considerada concluída quando a página `https://www.npmjs.com/package/chat-unificado-obs` estiver acessível e o teste abaixo funcionar em uma pasta limpa:
 
 ```powershell
 npx --yes chat-unificado-obs@latest
 ```
 
-## 4. Automatizar publicações futuras
+## 4. Configurar publicações futuras pelo GitHub Actions
 
-1. Nas configurações do repositório GitHub, crie o segredo Actions `NPM_TOKEN` usando um token npm com permissão de publicação para este pacote.
-2. Atualize `version` em `package.json` e registre a mudança no `CHANGELOG.md`.
-3. Faça commit e push.
-4. Crie uma tag de versão (ex.: `v2.0.1`) e publique uma GitHub Release.
-5. O workflow `.github/workflows/publish-npm.yml` valida o código e publica a versão no npm.
+O workflow `.github/workflows/publish-npm.yml` está preparado para publicar quando uma GitHub Release for criada. Configure o segredo `NPM_TOKEN` no repositório `p3drog4/CU` com uma credencial de publicação npm apropriada. Teste o workflow antes de depender dele para releases públicas.
 
-## 5. Publicar a página com GitHub Pages
+Para cada versão: atualize `version` no `package.json`, registre mudanças no `CHANGELOG.md`, faça push, crie uma tag correspondente (por exemplo `v2.0.1`) e publique a release.
 
-1. Em Settings → Pages do repositório, selecione publicação por GitHub Actions.
-2. Faça push de alterações em `website/` para `main` ou execute manualmente o workflow `pages.yml`.
-3. O endereço do site será exibido no ambiente `github-pages` da aba Actions.
+## 5. Publicar o site pelo GitHub Pages
 
-## 6. Conferência antes de divulgar
+Em `Settings → Pages`, selecione publicação por GitHub Actions. O workflow `pages.yml` publica o conteúdo de `website/`. O botão GitHub do site já aponta para `https://github.com/p3drog4/CU`.
 
-- [ ] Instalação via `npx` em um Windows limpo com Node.js 22+.
-- [ ] Painel abre no navegador automaticamente.
+## 6. Testes obrigatórios antes de divulgar
+
+- [ ] Instalação via `npx` em um Windows limpo com Node.js 22 ou superior.
+- [ ] Painel abre automaticamente.
 - [ ] Painel e fonte Navegador do OBS carregam o HTML local.
 - [ ] Twitch recebe mensagens.
 - [ ] YouTube conecta e recebe mensagens em uma live pública.
 - [ ] Filtros de bots/comandos funcionam.
 - [ ] Estilos, membros, presets, CSS e efeitos continuam funcionando.
-- [ ] `CTRL+C` encerra o servidor sem deixar processo preso.
-- [ ] A nova versão npm pode ser executada de uma pasta limpa.
+- [ ] `CTRL+C` encerra o servidor.
+- [ ] O pacote npm pode ser executado em uma pasta limpa.
+
+## 7. Avisos
+
+- Não publique `.env`, tokens, credenciais, logs privados, `node_modules` ou dados locais.
+- A captura do YouTube usa `youtube-chat-next`, que depende de interfaces internas não oficiais do YouTube e pode exigir manutenção quando a plataforma mudar.
+- O servidor deve permanecer vinculado a `127.0.0.1`; não o exponha à rede sem controles adicionais.
+- O nome npm ainda não foi confirmado como disponível.

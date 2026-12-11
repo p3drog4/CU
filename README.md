@@ -2,7 +2,7 @@
 
 Una única fonte de chat no OBS Studio para reunir mensagens da Twitch e do YouTube, com painel de controle, filtros e personalização visual.
 
-> **Estado deste pacote:** preparado para publicação no GitHub e no npm. Ainda não foi publicado. Antes do primeiro lançamento, substitua `SEU_USUARIO` pelos dados reais do repositório e confirme que o nome `chat-unificado-obs` está disponível no npm.
+> **Estado deste pacote:** preparado para ser enviado ao repositório existente [p3drog4/CU](https://github.com/p3drog4/CU). O pacote ainda precisa ser publicado no npm; confirme a disponibilidade do nome `chat-unificado-obs` antes da publicação.
 
 ## Recursos preservados
 
@@ -69,8 +69,8 @@ Não é necessário manter um navegador externo aberto depois que o painel estiv
 Clone o repositório e instale as dependências:
 
 ```bash
-git clone https://github.com/SEU_USUARIO/chat-unificado-obs.git
-cd chat-unificado-obs
+git clone https://github.com/p3drog4/CU.git
+cd CU
 npm install
 npm run check
 npm start
@@ -101,18 +101,15 @@ chat-unificado-obs/
 
 ## Publicação inicial no GitHub
 
-1. Crie um repositório público chamado `chat-unificado-obs` no GitHub.
-2. Substitua `SEU_USUARIO` em `package.json` e neste README pelo seu usuário/organização.
+1. Use o repositório público existente: https://github.com/p3drog4/CU.
+2. Clone esse repositório e copie os arquivos desta distribuição para a pasta clonada, mantendo a pasta `.git` existente.
 3. Revise a licença MIT e confirme que você tem direito de publicar o código original.
-4. Na pasta do projeto, execute:
+4. Na pasta clonada, execute:
 
 ```bash
-git init
 git add .
-git commit -m "Preparar primeira versão pública"
-git branch -M main
-git remote add origin https://github.com/SEU_USUARIO/chat-unificado-obs.git
-git push -u origin main
+git commit -m "Adicionar aplicação Chat Unificado"
+git push origin main
 ```
 
 5. Crie uma conta no npm, verifique se o nome `chat-unificado-obs` está disponível e faça login:

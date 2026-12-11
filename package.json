@@ -25,11 +25,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/SEU_USUARIO/chat-unificado-obs.git"
+    "url": "https://github.com/p3drog4/CU.git"
   },
-  "homepage": "https://github.com/SEU_USUARIO/chat-unificado-obs#readme",
+  "homepage": "https://github.com/p3drog4/CU#readme",
   "bugs": {
-    "url": "https://github.com/SEU_USUARIO/chat-unificado-obs/issues"
+    "url": "https://github.com/p3drog4/CU/issues"
   },
   "files": [
     "bin/",
