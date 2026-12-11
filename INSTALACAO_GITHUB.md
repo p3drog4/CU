@@ -1,17 +1,30 @@
-# Instalação do Chat Unificado no Windows
+# Instalação pelo GitHub — Windows 10/11
 
-1. Instale Node.js 22 ou superior: https://nodejs.org/
-2. Abra o PowerShell (não precisa executar como administrador).
-3. Cole o comando:
+## Requisito
+
+Instale Node.js 22 ou superior, preferencialmente a versão LTS: <https://nodejs.org/>.
+
+Não é necessário Git, conta npm ou 2FA.
+
+## Instalar
+
+Abra o PowerShell e execute:
 
 ```powershell
 irm https://raw.githubusercontent.com/p3drog4/CU/main/install.ps1 | iex
 ```
 
-O script baixa o ZIP da branch `main` através de HTTPS, valida os arquivos, instala as dependências em `%LOCALAPPDATA%\Programs\ChatUnificado`, cria atalhos na Área de Trabalho e no Menu Iniciar e inicia o servidor. Não é necessário Git, npm account ou 2FA.
+O script baixa o código pela API de arquivo ZIP do GitHub, instala as dependências, cria atalhos e inicia o servidor.
 
-Para revisar o instalador antes de executá-lo: https://github.com/p3drog4/CU/blob/main/install.ps1
+## Usar
 
-Para atualizar, feche a janela do servidor com `CTRL+C` e execute novamente o mesmo comando.
+Abra o atalho **Chat Unificado**. Mantenha a janela do servidor aberta.
 
-Para usar posteriormente, clique no atalho **Chat Unificado**. Mantenha a janela de servidor aberta.
+- Painel: `http://127.0.0.1:8000/?painel`
+- Fonte OBS: `http://127.0.0.1:8000/?obs`
+
+Para parar o servidor, pressione `CTRL+C` na janela dele.
+
+## Atualizar
+
+Feche o servidor e execute novamente o comando de instalação. O instalador baixa a branch `main` e substitui a instalação existente.

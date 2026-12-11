@@ -1,0 +1,1 @@
+ATENCAO: este pacote nao inclui .github/workflows/pages.yml. Preserve no repositorio a versao atual de dois jobs que ja publicou o GitHub Pages corretamente.

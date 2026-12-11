@@ -1,6 +1,8 @@
-# Chat Unificado — instalador oficial para Windows 10/11
+﻿# Chat Unificado — instalador oficial para Windows 10/11
 # Uso: irm https://raw.githubusercontent.com/p3drog4/CU/main/install.ps1 | iex
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+$global:LASTEXITCODE = 0
 
 $Owner = 'p3drog4'
 $Repository = 'CU'
@@ -56,13 +58,29 @@ try {
         throw 'npm nao foi encontrado. Reinstale Node.js LTS, que inclui npm, e abra um novo PowerShell.'
     }
 
-    # Se houver uma instancia do Chat Unificado na porta padrao, evitar substituir arquivos em uso.
+    # Evita substituir arquivos enquanto o servidor estiver ativo e detecta conflitos de porta.
+    $existingState = $null
     try {
-        $null = Invoke-WebRequest -Uri 'http://127.0.0.1:8000/api/state' -TimeoutSec 2 -UseBasicParsing
-        throw 'O Chat Unificado parece estar em execucao na porta 8000. Feche a janela do servidor (CTRL+C) e execute a instalacao novamente.'
+        $existingState = Invoke-RestMethod -Uri 'http://127.0.0.1:8000/api/state' -TimeoutSec 2 -ErrorAction Stop
     } catch {
-        if ($_.Exception.Message -like '*parece estar em execucao*') { throw }
-        # Sem resposta na porta: prosseguir normalmente.
+        # Se não for o Chat Unificado, a verificação TCP abaixo identificará eventual conflito.
+    }
+    if ($null -ne $existingState -and $null -ne $existingState.youtube) {
+        throw 'O Chat Unificado já está em execução na porta 8000. Feche a janela do servidor (CTRL+C) e execute a instalação novamente.'
+    }
+
+    $tcpProbe = [System.Net.Sockets.TcpClient]::new()
+    $portInUse = $false
+    try {
+        $connectAttempt = $tcpProbe.BeginConnect('127.0.0.1', 8000, $null, $null)
+        if ($connectAttempt.AsyncWaitHandle.WaitOne(500)) {
+            try { $tcpProbe.EndConnect($connectAttempt); $portInUse = $tcpProbe.Connected } catch { }
+        }
+    } finally {
+        $tcpProbe.Close()
+    }
+    if ($portInUse) {
+        throw 'A porta 8000 já está sendo usada por outro programa. Feche o programa que está usando essa porta e tente novamente.'
     }
 
     New-Item -ItemType Directory -Path $TempRoot -Force | Out-Null
@@ -147,6 +165,7 @@ catch {
     Write-Host "`nNao foi possivel concluir a instalacao:" -ForegroundColor Red
     Write-Host $_.Exception.Message -ForegroundColor Red
     Write-Host "`nCorrija o requisito indicado e execute novamente o comando oficial." -ForegroundColor Yellow
+    $global:LASTEXITCODE = 1
 }
 finally {
     if (Test-Path $TempRoot) {

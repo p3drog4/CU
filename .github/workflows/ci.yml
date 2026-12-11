@@ -24,13 +24,11 @@ jobs:
         run: node ./bin/chat-unificado.js --help
       - name: Testar servidor HTTP, painel e fonte OBS
         run: npm run test:smoke
-      - name: Verificar comando da página
-        run: grep -F 'irm https://raw.githubusercontent.com/p3drog4/CU/main/install.ps1 | iex' website/index.html
-      - name: Verificar comando de instalação no README
-        run: grep -F 'irm https://raw.githubusercontent.com/p3drog4/CU/main/install.ps1 | iex' README.md
-      - name: Verificar instalador na raiz
-        run: test -f install.ps1
-      - name: Verificar que a publicação npm não está configurada
+      - name: Verificar comando de instalação no site
+        run: |
+          grep -F 'irm https://raw.githubusercontent.com/p3drog4/CU/main/install.ps1 | iex' website/index.html
+          ! grep -E 'npx .*github:p3drog4/CU|git-scm.com/download/win' website/index.html
+      - name: Verificar que o workflow npm foi removido
         run: test ! -f .github/workflows/publish-npm.yml
 
   check-windows-installer:

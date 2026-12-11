@@ -1,23 +1,29 @@
 # Changelog
 
-## 2.0.3 — instalação direta por HTTPS (Windows)
+## 2.0.3 — 2026-12-11
 
-- Adicionado `install.ps1` na raiz do repositório como instalador oficial.
-- A instalação baixa o arquivo ZIP da branch `main` diretamente por HTTPS; Git não é necessário no computador do usuário final.
-- O instalador confere Node.js 22+, instala dependências e cria atalhos na Área de Trabalho e no Menu Iniciar.
-- Site, README e instruções passam a usar o mesmo comando PowerShell.
-- Mantidos os adaptadores de captura, o servidor, os filtros e a interface do OBS.
-- A distribuição não depende de publicação npm nem de conta npm/2FA.
+- Corrigida a página de instalação para usar o instalador PowerShell hospedado no GitHub.
+- Removida a dependência de Git para usuários finais.
+- Corrigidos os metadados do repositório e bloqueada publicação npm acidental.
+- Reforçada a validação da porta padrão no instalador.
+- Atualizadas as instruções de primeira instalação, uso diário e atualização.
 
-## 2.0.2 — preparação do instalador GitHub
+## 2.0.2 — 2026-12-11
 
-- Criado o instalador PowerShell que baixa o repositório por HTTPS.
-- Adicionada verificação de sintaxe PowerShell no workflow do Windows.
+- Substitui a instalação `npx github:` por instalador PowerShell que baixa o ZIP público via HTTPS.
+- Remove a necessidade de Git no computador do usuário final.
+- Cria atalhos na Área de Trabalho e no Menu Iniciar.
+- Atualiza as instruções do site e da documentação.
+- Marca o pacote como privado para evitar publicação npm acidental.
 
-## 2.0.1 — tentativa anterior de distribuição direta
+# Histórico de alterações
 
-- Introduzida uma instalação baseada em `npx github:` que exigia Git no computador do usuário.
-- Essa abordagem foi substituída pela instalação por HTTPS em 2.0.3.
+## 2.0.1 — distribuição direta pelo GitHub
+
+- Substituída a instalação via pacote npm publicado por instalação direta com `npx github:p3drog4/CU`.
+- Removidas as instruções e o workflow de publicação npm; não é necessário conta npm, NPM_TOKEN ou 2FA npm.
+- Atualizados site, README, guia de migração e ajuda da CLI para informar Node.js e Git como requisitos.
+- Mantidos o servidor, os adaptadores de captura e o HTML do painel/overlay.
 
 ## 2.0.0 — preparação inicial da distribuição
 

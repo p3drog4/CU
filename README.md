@@ -2,44 +2,58 @@
 
 Uma única fonte de chat no OBS Studio para reunir mensagens da Twitch e do YouTube, com painel de controle, filtros e personalização visual.
 
-## Recursos preservados
+## Recursos
 
-- Captura da Twitch pelo HTML, usando conexão WebSocket/IRC.
+- Captura da Twitch pelo HTML, usando WebSocket/IRC.
 - Captura do YouTube pelo servidor local, usando `youtube-chat-next`.
 - Uma única saída visual para a fonte Navegador do OBS.
-- Painel de configuração para conectar canais e personalizar o chat.
+- Painel de configuração para conectar os canais e personalizar o chat.
 - Filtros para bots conhecidos e mensagens que começam com `!`.
 - Presets visuais, bordas animadas, cores, efeitos e CSS personalizado.
 - Destaques para membros, subs e moderadores conforme os dados fornecidos pela plataforma.
 - Servidor local restrito a `127.0.0.1`.
 
-A migração de instalação não recria o sistema nem substitui os adaptadores de captura. O servidor continua em `src/server.mjs` e a interface em `public/chat-unificado.html`.
+## Requisitos
 
-## Instalação rápida — Windows 10/11
-
-### Requisito
-
-- Node.js 22 ou superior. Recomendado: versão LTS disponível em [nodejs.org](https://nodejs.org/).
+- Windows 10 ou Windows 11.
+- Node.js 22 ou superior (recomendado: versão LTS): <https://nodejs.org/>
 - Conexão com a internet.
-- OBS Studio para exibir o chat.
+- OBS Studio.
 
-**Git não é necessário.** O instalador baixa o código-fonte diretamente do GitHub por HTTPS. Também não é necessário criar conta npm ou configurar 2FA.
+**Não é necessário instalar Git, criar uma conta npm ou configurar 2FA.** O instalador baixa o código-fonte diretamente do GitHub por HTTPS.
 
-Depois de instalar o Node.js, abra o PowerShell e cole: 
+## Instalação rápida
+
+1. Instale o Node.js LTS (22 ou superior) e conclua a instalação.
+2. Abra uma nova janela do PowerShell pelo menu Iniciar. Não é necessário executar como administrador.
+3. Cole e execute:
 
 ```powershell
 irm https://raw.githubusercontent.com/p3drog4/CU/main/install.ps1 | iex
 ```
 
-O instalador baixa o projeto, verifica os arquivos, instala as dependências, cria o atalho **Chat Unificado** na Área de Trabalho e no Menu Iniciar e abre o servidor em uma nova janela do PowerShell. Mantenha a janela do servidor aberta durante a transmissão.
+O instalador:
 
-Para conferir o instalador antes de executar, leia [`install.ps1`](https://github.com/p3drog4/CU/blob/main/install.ps1).
+- verifica o Node.js e o npm;
+- baixa o ZIP da branch `main` diretamente do GitHub por HTTPS;
+- valida a presença dos arquivos obrigatórios;
+- instala as dependências em `%LOCALAPPDATA%\Programs\ChatUnificado`;
+- cria o atalho **Chat Unificado** na Área de Trabalho e no Menu Iniciar;
+- inicia o servidor numa nova janela do PowerShell e abre o painel.
 
-Para iniciar em transmissões futuras, dê dois cliques no atalho **Chat Unificado**. Para encerrar o servidor, volte à janela dele e pressione `CTRL+C`.
+O código do instalador pode ser revisado antes da execução: <https://github.com/p3drog4/CU/blob/main/install.ps1>.
+
+Mantenha aberta a nova janela do servidor durante a transmissão. A janela usada para colar o comando pode ser fechada após a instalação.
+
+## Uso diário
+
+Depois da primeira instalação, dê dois cliques no atalho **Chat Unificado** na Área de Trabalho ou no Menu Iniciar. Mantenha a janela do servidor aberta. Para encerrar, volte à janela do servidor e pressione `CTRL+C`.
+
+Para atualizar para a versão mais recente, feche o servidor e execute novamente o mesmo comando de instalação. O instalador substitui a versão anterior de forma controlada.
 
 ## Configuração do OBS
 
-Depois que o instalador iniciar o servidor, use estes endereços:
+Depois que o servidor iniciar, use estes endereços:
 
 | Uso | Endereço |
 |---|---|
@@ -47,21 +61,27 @@ Depois que o instalador iniciar o servidor, use estes endereços:
 | Fonte Navegador / overlay | `http://127.0.0.1:8000/?obs` |
 
 No OBS:
+
 1. Abra **Exibir → Docas → Docas personalizáveis com URL** (o nome pode variar conforme a versão do OBS) e adicione o endereço do painel.
 2. Em **Fontes → + → Navegador**, adicione a fonte do overlay e use o endereço `?obs`.
 3. Ajuste largura e altura conforme sua composição.
-4. Conecte os canais pelo painel.
+4. Conecte Twitch e YouTube pelo painel.
 
-## Opções do servidor
+Não é necessário manter um navegador externo aberto depois de adicionar o painel como doca. A janela do servidor precisa permanecer aberta.
 
-Para desenvolvimento ou diagnóstico, o servidor também pode ser iniciado manualmente, dentro da pasta do projeto:
+## Instalação manual para desenvolvimento
+
+Para desenvolvimento, clone o repositório, instale as dependências e inicie o servidor:
 
 ```powershell
+git clone https://github.com/p3drog4/CU.git
+cd CU
 npm install
-node ./bin/chat-unificado.js --help
-node ./bin/chat-unificado.js --no-open
-node ./bin/chat-unificado.js --port 8001
+npm run check
+npm start
 ```
+
+Esta seção é somente para desenvolvedores. O usuário comum deve usar o instalador PowerShell acima.
 
 ## Estrutura
 
@@ -74,21 +94,20 @@ CU/
 ├─ install.ps1
 ├─ scripts/smoke-test.mjs
 ├─ package.json
-├─ README.md
 └─ .github/workflows/
 ```
 
-## Distribuição e atualizações
+## Distribuição e licença
 
-- Código-fonte: [GitHub p3drog4/CU](https://github.com/p3drog4/CU).
-- Site: [https://p3drog4.github.io/CU/](https://p3drog4.github.io/CU/).
-- O instalador usa sempre a branch `main`; para atualizar uma instalação, feche o servidor e execute novamente o comando de instalação.
-- O repositório não publica o pacote no npm e não requer `NPM_TOKEN`.
+- Código-fonte: <https://github.com/p3drog4/CU>
+- Site: <https://p3drog4.github.io/CU/>
+- Licença: MIT. Consulte `LICENSE`.
+- O projeto não depende de publicação no npm.
 
-## Limitações
+## Limitações conhecidas
 
-A captura do YouTube usa `youtube-chat-next`, que depende de interfaces internas não oficiais do YouTube e pode exigir manutenção quando a plataforma mudar.
+A captura do YouTube utiliza `youtube-chat-next`, que depende de interfaces internas não oficiais do YouTube. Mudanças na plataforma podem interromper temporariamente a captura ou exigir atualização da biblioteca. A captura da Twitch é realizada pelo HTML. O servidor permanece restrito a `127.0.0.1`; não altere esse endereço para `0.0.0.0` sem adicionar autenticação e controles de segurança.
 
-## Licença
+## Privacidade
 
-MIT. Consulte [`LICENSE`](LICENSE).
+A aplicação usa um servidor local. Não é necessária uma chave da API do YouTube no método de captura integrado. Não publique credenciais, tokens, URLs privadas ou dados pessoais em commits, issues ou logs públicos.
