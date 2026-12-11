@@ -1,62 +1,36 @@
-# Distribuição direta pelo GitHub — p3drog4/CU
+# Migração da instalação — GitHub HTTPS (sem Git e sem npm publish)
 
-A distribuição oficial do Chat Unificado é feita diretamente pelo repositório público GitHub. Não é necessário publicar o pacote no npm, criar conta npm, configurar `NPM_TOKEN` ou usar 2FA no npm.
+A instalação oficial para Windows usa `install.ps1` hospedado na raiz do repositório. O script é chamado por `irm ... | iex` e baixa o arquivo ZIP da branch `main` por HTTPS, sem executar `git`, sem publicar pacote no npm e sem exigir conta npm/2FA.
 
-## Comando de instalação
-
-Requisitos: Node.js 22 ou superior, Git instalado e conexão com a internet.
+## Comando público
 
 ```powershell
-npx --yes --prefer-online github:p3drog4/CU
+irm https://raw.githubusercontent.com/p3drog4/CU/main/install.ps1 | iex
 ```
 
-No Windows, instale Git for Windows em https://git-scm.com/download/win caso o comando `git` não esteja disponível. O `npx` usa o Git para clonar o repositório público, preparar as dependências e executar o bin `chat-unificado-obs`.
+## Requisitos
 
-## O que acontece
+- Windows 10/11.
+- Node.js 22 ou superior, com npm.
+- Acesso HTTPS a `raw.githubusercontent.com` e `codeload.github.com`.
 
-1. O `npx` obtém o repositório `p3drog4/CU` usando Git.
-2. O npm instala as dependências descritas no `package.json`.
-3. O comando `bin/chat-unificado.js` inicia `src/server.mjs`.
-4. O painel abre em `http://127.0.0.1:8000/?painel`.
-5. A fonte do OBS usa `http://127.0.0.1:8000/?obs`.
-6. A janela do terminal deve permanecer aberta durante a transmissão. `CTRL+C` encerra o servidor.
+## O que o instalador faz
 
-## Opções
+1. Confere Windows e versão do Node.js.
+2. Baixa `https://codeload.github.com/p3drog4/CU/zip/refs/heads/main`.
+3. Valida os arquivos essenciais.
+4. Instala dependências com `npm install --omit=dev`.
+5. Copia a aplicação para `%LOCALAPPDATA%\Programs\ChatUnificado`.
+6. Cria atalhos na Área de Trabalho e no Menu Iniciar.
+7. Abre uma nova janela PowerShell com o servidor e o painel.
 
-```powershell
-npx --yes --prefer-online github:p3drog4/CU --help
-npx --yes --prefer-online github:p3drog4/CU --no-open
-npx --yes --prefer-online github:p3drog4/CU --port 8001
-```
+## Testes antes de cada atualização
 
-## Atualização
+- `npm install --no-audit --no-fund`
+- `npm run check`
+- `node ./bin/chat-unificado.js --help`
+- Conferir o parser PowerShell de `install.ps1` em Windows CI.
+- Testar manualmente em Windows 10/11 com Node.js LTS.
+- Confirmar as URLs `/?painel` e `/?obs`.
 
-Encerre o servidor atual com `CTRL+C` e execute novamente `npx --yes --prefer-online github:p3drog4/CU`. Para uma instalação reprodutível em versão marcada, use `npx --yes --prefer-online github:p3drog4/CU#v2.0.1` depois que a tag correspondente for criada.
-
-## Arquivos e fluxos
-
-- `bin/chat-unificado.js`: comando CLI.
-- `src/server.mjs`: servidor HTTP/WebSocket e captura do YouTube.
-- `public/chat-unificado.html`: painel e overlay.
-- `website/index.html`: apresentação e instruções de instalação.
-- `.github/workflows/ci.yml`: verificações automáticas, incluindo teste do especificador GitHub.
-- `.github/workflows/pages.yml`: publicação do site.
-
-O workflow de publicação npm foi removido intencionalmente. Não configure segredo `NPM_TOKEN`.
-
-## Testes antes de divulgar
-
-- [ ] Workflow de verificações verde.
-- [ ] Instalação via npx GitHub em Windows com Node.js 22+ e Git.
-- [ ] Painel e fonte OBS carregam.
-- [ ] Twitch recebe mensagens.
-- [ ] YouTube conecta e recebe mensagens em live pública.
-- [ ] Filtros, estilos, membros e CSS funcionam.
-- [ ] `CTRL+C` encerra o servidor.
-- [ ] Site GitHub Pages apresenta o comando correto.
-
-## Avisos
-
-- A captura do YouTube depende de uma biblioteca não oficial e pode exigir manutenção se o YouTube mudar sua interface interna.
-- O servidor permanece restrito a `127.0.0.1`.
-- Não publique tokens, credenciais, logs privados ou arquivos de configuração locais.
+O projeto não publica no npm. O workflow de publicação npm deve permanecer removido.

@@ -1,7 +1,7 @@
 {
   "name": "chat-unificado-obs",
-  "version": "2.0.1",
-  "description": "Chat unificado Twitch + YouTube para OBS Studio, distribuído diretamente pelo GitHub.",
+  "version": "2.0.3",
+  "description": "Chat unificado Twitch + YouTube para OBS Studio, instalado diretamente do GitHub por PowerShell.",
   "type": "module",
   "bin": {
     "chat-unificado-obs": "./bin/chat-unificado.js"
@@ -12,7 +12,8 @@
   "scripts": {
     "start": "node ./bin/chat-unificado.js",
     "check": "node --check ./bin/chat-unificado.js && node --check ./src/server.mjs",
-    "pack:check": "npm pack --dry-run"
+    "pack:check": "npm pack --dry-run",
+    "test:smoke": "node ./scripts/smoke-test.mjs"
   },
   "keywords": [
     "obs",
@@ -43,5 +44,6 @@
   "dependencies": {
     "ws": "8.21.3",
     "youtube-chat-next": "3.1.0"
-  }
+  },
+  "private": true
 }

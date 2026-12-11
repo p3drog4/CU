@@ -2,56 +2,44 @@
 
 Uma única fonte de chat no OBS Studio para reunir mensagens da Twitch e do YouTube, com painel de controle, filtros e personalização visual.
 
-**Distribuição:** código aberto no GitHub. A instalação é feita diretamente do repositório com `npx`; não é necessário publicar o projeto no npm, criar conta npm ou configurar 2FA.
-
-## Recursos
+## Recursos preservados
 
 - Captura da Twitch pelo HTML, usando conexão WebSocket/IRC.
 - Captura do YouTube pelo servidor local, usando `youtube-chat-next`.
 - Uma única saída visual para a fonte Navegador do OBS.
-- Painel de configuração para conectar os canais e personalizar o chat.
+- Painel de configuração para conectar canais e personalizar o chat.
 - Filtros para bots conhecidos e mensagens que começam com `!`.
 - Presets visuais, bordas animadas, cores, efeitos e CSS personalizado.
 - Destaques para membros, subs e moderadores conforme os dados fornecidos pela plataforma.
-- Servidor restrito a `127.0.0.1`.
+- Servidor local restrito a `127.0.0.1`.
 
-A distribuição não recria o sistema nem substitui os adaptadores de captura. O servidor continua em `src/server.mjs` e a interface continua em `public/chat-unificado.html`.
+A migração de instalação não recria o sistema nem substitui os adaptadores de captura. O servidor continua em `src/server.mjs` e a interface em `public/chat-unificado.html`.
 
-## Requisitos
+## Instalação rápida — Windows 10/11
 
-- Windows 10/11, macOS ou Linux.
-- Node.js 22 ou superior (recomendado: versão LTS em [nodejs.org](https://nodejs.org/)).
-- Git instalado, porque o `npx` busca o código diretamente do repositório GitHub. No Windows: [Git for Windows](https://git-scm.com/download/win).
+### Requisito
+
+- Node.js 22 ou superior. Recomendado: versão LTS disponível em [nodejs.org](https://nodejs.org/).
 - Conexão com a internet.
-- OBS Studio.
+- OBS Studio para exibir o chat.
 
-> Não é necessário instalar o projeto manualmente, extrair ZIP, executar BAT, criar conta npm ou habilitar 2FA no npm.
+**Git não é necessário.** O instalador baixa o código-fonte diretamente do GitHub por HTTPS. Também não é necessário criar conta npm ou configurar 2FA.
 
-## Instalação rápida
-
-Guia detalhado: [INSTALACAO_GITHUB.md](INSTALACAO_GITHUB.md).
-
-Abra o PowerShell ou terminal e execute:
+Depois de instalar o Node.js, abra o PowerShell e cole: 
 
 ```powershell
-npx --yes --prefer-online github:p3drog4/CU
+irm https://raw.githubusercontent.com/p3drog4/CU/main/install.ps1 | iex
 ```
 
-O `npx` usa o Git para obter o repositório público, instala as dependências declaradas, executa o comando `chat-unificado-obs`, inicia o servidor local e abre o painel no navegador padrão. Mantenha a janela do terminal aberta enquanto estiver usando o chat.
+O instalador baixa o projeto, verifica os arquivos, instala as dependências, cria o atalho **Chat Unificado** na Área de Trabalho e no Menu Iniciar e abre o servidor em uma nova janela do PowerShell. Mantenha a janela do servidor aberta durante a transmissão.
 
-Opções:
+Para conferir o instalador antes de executar, leia [`install.ps1`](https://github.com/p3drog4/CU/blob/main/install.ps1).
 
-```powershell
-npx --yes --prefer-online github:p3drog4/CU --help
-npx --yes --prefer-online github:p3drog4/CU --no-open
-npx --yes --prefer-online github:p3drog4/CU --port 8001
-```
-
-Para encerrar, volte à janela do terminal e pressione `CTRL+C`.
+Para iniciar em transmissões futuras, dê dois cliques no atalho **Chat Unificado**. Para encerrar o servidor, volte à janela dele e pressione `CTRL+C`.
 
 ## Configuração do OBS
 
-Depois que o comando iniciar o servidor, use os endereços:
+Depois que o instalador iniciar o servidor, use estes endereços:
 
 | Uso | Endereço |
 |---|---|
@@ -59,78 +47,48 @@ Depois que o comando iniciar o servidor, use os endereços:
 | Fonte Navegador / overlay | `http://127.0.0.1:8000/?obs` |
 
 No OBS:
-
-1. Abra **Exibir → Docas → Docas personalizáveis com URL** (o nome pode variar conforme a versão) e adicione o endereço do painel.
+1. Abra **Exibir → Docas → Docas personalizáveis com URL** (o nome pode variar conforme a versão do OBS) e adicione o endereço do painel.
 2. Em **Fontes → + → Navegador**, adicione a fonte do overlay e use o endereço `?obs`.
-3. Ajuste a largura e altura da fonte conforme a composição da transmissão.
+3. Ajuste largura e altura conforme sua composição.
 4. Conecte os canais pelo painel.
 
-Não é necessário manter um navegador externo aberto depois que o painel estiver adicionado como doca no OBS. A janela do terminal que executa o servidor deve permanecer aberta.
+## Opções do servidor
 
-## Atualizações
-
-O comando sempre busca o branch padrão `main` do repositório público. Para atualizar, encerre o servidor com `CTRL+C` e execute novamente:
+Para desenvolvimento ou diagnóstico, o servidor também pode ser iniciado manualmente, dentro da pasta do projeto:
 
 ```powershell
-npx --yes --prefer-online github:p3drog4/CU
-```
-
-Para versões fixas, é possível acrescentar uma tag GitHub ao especificador, por exemplo `github:p3drog4/CU#v2.0.1` depois que a tag existir.
-
-## Desenvolvimento local
-
-```bash
-git clone https://github.com/p3drog4/CU.git
-cd CU
 npm install
-npm run check
-npm start
+node ./bin/chat-unificado.js --help
+node ./bin/chat-unificado.js --no-open
+node ./bin/chat-unificado.js --port 8001
 ```
-
-O servidor mostra os endereços locais no terminal. `npm start` executa o mesmo comando CLI usado pela instalação via GitHub.
 
 ## Estrutura
 
 ```text
 CU/
-├─ bin/
-│  └─ chat-unificado.js       # CLI chamada pelo npx
-├─ src/
-│  └─ server.mjs              # HTTP, WebSocket e captura do YouTube
-├─ public/
-│  └─ chat-unificado.html     # Painel e overlay do OBS
-├─ website/
-│  └─ index.html              # Site/apresentação horizontal
-├─ .github/workflows/         # Verificações e GitHub Pages
+├─ bin/chat-unificado.js
+├─ src/server.mjs
+├─ public/chat-unificado.html
+├─ website/index.html
+├─ install.ps1
+├─ scripts/smoke-test.mjs
 ├─ package.json
 ├─ README.md
-├─ LICENSE
-├─ SECURITY.md
-├─ CONTRIBUTING.md
-└─ CHANGELOG.md
+└─ .github/workflows/
 ```
 
-## Publicação e manutenção
+## Distribuição e atualizações
 
-O GitHub é a única fonte de distribuição. Não existe workflow de publicação npm e não é necessário configurar `NPM_TOKEN`.
+- Código-fonte: [GitHub p3drog4/CU](https://github.com/p3drog4/CU).
+- Site: [https://p3drog4.github.io/CU/](https://p3drog4.github.io/CU/).
+- O instalador usa sempre a branch `main`; para atualizar uma instalação, feche o servidor e execute novamente o comando de instalação.
+- O repositório não publica o pacote no npm e não requer `NPM_TOKEN`.
 
-Para atualizar o projeto:
+## Limitações
 
-1. Faça as alterações e execute `npm run check`.
-2. Atualize `version` no `package.json`, `VERSION` em `bin/chat-unificado.js` e o `CHANGELOG.md`.
-3. Envie as alterações para `main`.
-4. Opcionalmente, crie uma tag/release no GitHub para marcar uma versão estável.
+A captura do YouTube usa `youtube-chat-next`, que depende de interfaces internas não oficiais do YouTube e pode exigir manutenção quando a plataforma mudar.
 
-O GitHub Actions executa as verificações e publica o site em GitHub Pages.
+## Licença
 
-## Limitações conhecidas
-
-- A captura do YouTube utiliza `youtube-chat-next`, que depende de interfaces internas/não oficiais do YouTube. Mudanças na plataforma podem interromper temporariamente a captura.
-- A captura da Twitch é realizada no navegador do painel/fonte.
-- O servidor escuta em `127.0.0.1`; não o altere para `0.0.0.0` sem implementar autenticação e controles adicionais.
-- O servidor precisa permanecer aberto durante a transmissão.
-- A instalação via `npx` requer Node.js/npm e Git instalado.
-
-## Privacidade e segurança
-
-O servidor é local. Não inclua credenciais, tokens, URLs privadas ou dados pessoais em commits, issues ou logs públicos. Revise `SECURITY.md` antes de reportar vulnerabilidades.
+MIT. Consulte [`LICENSE`](LICENSE).

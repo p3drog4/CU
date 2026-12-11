@@ -202,9 +202,9 @@ body{display:flex;flex-direction:column;min-height:100dvh}
   <span class="eyebrow"><i class="dot"></i> INSTALAÇÃO SIMPLES · WINDOWS 10/11</span>
   <h1>Seu chat. Duas plataformas. <span>Uma tela.</span></h1>
   <p class="lead">Junte os comentários da Twitch e do YouTube em uma única fonte do OBS. Instale uma vez e controle os canais, os filtros e o visual pelo painel dentro do próprio OBS.</p>
-  <div class="actions"><button class="btn primary" type="button" data-copy="npx --yes --prefer-online github:p3drog4/CU">Copiar comando</button>
+  <div class="actions"><button class="btn primary" type="button" data-copy="irm https://raw.githubusercontent.com/p3drog4/CU/main/install.ps1 | iex">Copiar comando</button>
 <a class="btn" href="https://github.com/p3drog4/CU" target="_blank" rel="noopener noreferrer">GitHub oficial ↗</a><button class="btn" type="button" data-go="1">Ver passo a passo <span aria-hidden="true">→</span></button></div>
-  <p class="fine">Requer Node.js 22 ou superior, Git instalado e conexão com a internet. Não precisa de conta npm ou 2FA.</p>
+  <p class="fine">Requer Node.js 22 ou superior e conexão com a internet. Não precisa instalar Git, criar conta npm ou configurar 2FA.</p>
  </div>
  <div class="hero-art"><svg viewBox="0 0 520 350" role="img" aria-label="Demonstração do chat unificado recebendo mensagens de Twitch e YouTube e exibindo-as no OBS">
   <defs><linearGradient id="g1" x1="0" x2="1"><stop stop-color="#a879ff"/><stop offset="1" stop-color="#50d8ef"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
@@ -226,20 +226,20 @@ body{display:flex;flex-direction:column;min-height:100dvh}
  <div class="section-head">
   <span class="kicker">ETAPA 1 · INSTALAÇÃO RÁPIDA</span>
   <h2>Um comando prepara tudo.</h2>
-  <p>Instale Node.js e Git uma única vez. Depois, copie o comando, cole no PowerShell e pressione Enter. O código vem diretamente do GitHub e o painel abre automaticamente.</p>
+  <p>Instale o Node.js uma única vez. Depois, abra o PowerShell, cole o comando e pressione Enter. O instalador baixa os arquivos diretamente do GitHub e prepara o Chat Unificado automaticamente. Não é necessário instalar Git.</p>
  </div>
  <div class="steps">
-  <article class="step"><span class="num">01</span><h3>Instale o Node.js LTS</h3><p>Baixe e instale a versão LTS do Node.js. O npm e o npx serão incluídos automaticamente.</p><a class="code" href="https://nodejs.org/en/download/" target="_blank" rel="noopener noreferrer">nodejs.org · Baixar Node.js ↗</a></article>
-  <article class="step"><span class="num">02</span><h3>Instale o Git e abra o PowerShell</h3><p>O Git permite que o npx obtenha o projeto diretamente do GitHub. Instale-o uma vez; depois abra o PowerShell pelo menu Iniciar.</p><a class="code" href="https://git-scm.com/download/win" target="_blank" rel="noopener noreferrer">git-scm.com · Baixar Git ↗</a></article>
-  <article class="step"><span class="num">03</span><h3>Copie e execute</h3><p>Cole o comando abaixo e pressione Enter. O npx usa o Git para baixar o projeto público e inicia o servidor local.</p><button class="btn primary" type="button" data-copy="npx --yes --prefer-online github:p3drog4/CU">Copiar comando</button></article>
+  <article class="step"><span class="num">01</span><h3>Instale o Node.js LTS</h3><p>Baixe e instale o Node.js LTS (versão 22 ou superior). O npm, usado pelo instalador para preparar as dependências, vem incluído.</p><a class="code" href="https://nodejs.org/en/download/" target="_blank" rel="noopener noreferrer">nodejs.org · Baixar Node.js ↗</a></article>
+  <article class="step"><span class="num">02</span><h3>Abra o PowerShell</h3><p>Abra o PowerShell pelo menu Iniciar. Não precisa executar como administrador e não precisa instalar Git.</p><span class="code">Menu Iniciar · PowerShell</span></article>
+  <article class="step"><span class="num">03</span><h3>Copie e execute</h3><p>Cole o comando abaixo e pressione Enter. O instalador baixa o projeto por HTTPS, instala as dependências e cria um atalho na Área de Trabalho.</p><button class="btn primary" type="button" data-copy="irm https://raw.githubusercontent.com/p3drog4/CU/main/install.ps1 | iex">Copiar comando</button></article>
  </div>
- <div class="callout"><span>⌘</span><div><b>Comando de instalação</b><div class="code">npx --yes --prefer-online github:p3drog4/CU</div><p style="margin:8px 0 0">Mantenha o PowerShell aberto durante a transmissão. Para encerrar o servidor, volte à janela e pressione <b>CTRL+C</b>. O Git precisa estar instalado para baixar o código do GitHub.</p></div></div>
- <div class="callout"><span>i</span><div><b>Importante:</b> o código-fonte está no <a href="https://github.com/p3drog4/CU" target="_blank" rel="noopener noreferrer">GitHub oficial</a>. A instalação é feita diretamente do GitHub. Não é necessário publicar no npm, criar conta npm ou configurar 2FA.</div></div>
+ <div class="callout"><span>⌘</span><div><b>Comando de instalação</b><div class="code">irm https://raw.githubusercontent.com/p3drog4/CU/main/install.ps1 | iex</div><p style="margin:8px 0 0">Mantenha aberta a nova janela do servidor durante a transmissão. A janela usada para executar a instalação pode ser fechada depois que o atalho for criado. Para encerrar o servidor, pressione <b>CTRL+C</b> na janela dele. O Git não é necessário: os arquivos são baixados diretamente do GitHub por HTTPS. Você pode conferir o <a href="https://github.com/p3drog4/CU/blob/main/install.ps1" target="_blank" rel="noopener noreferrer">código do instalador</a> antes de executar.</p></div></div>
+ <div class="callout"><span>i</span><div><b>Importante:</b> o código-fonte está no <a href="https://github.com/p3drog4/CU" target="_blank" rel="noopener noreferrer">GitHub oficial</a>. A instalação é feita diretamente do GitHub por HTTPS. Não é necessário Git, publicação no npm, conta npm ou configuração de 2FA.</div></div>
 </div>
 </section>
 
 <section class="section"><div class="wrap">
- <div class="section-head"><span class="kicker">ETAPA 1 · CONFIGURAR O OBS</span><h2>Adicione o painel e a fonte uma única vez.</h2><p>Depois de executar o comando no PowerShell, o painel será aberto automaticamente. Mantenha essa janela do PowerShell aberta enquanto configura o OBS e durante a transmissão.</p></div>
+ <div class="section-head"><span class="kicker">ETAPA 1 · CONFIGURAR O OBS</span><h2>Adicione o painel e a fonte uma única vez.</h2><p>Depois de executar o comando, o instalador cria o atalho Chat Unificado na Área de Trabalho e inicia o servidor em uma nova janela do PowerShell. Mantenha a janela do servidor aberta durante a transmissão.</p></div>
  <div class="obs-grid">
   <article class="obs-card"><h3>1. Painel de controle</h3><p>No OBS, abra <b>Exibir → Docas → Docas de navegador personalizadas</b>. Crie uma doca com o nome “Chat Unificado”.</p>
    <svg viewBox="0 0 430 150" role="img" aria-label="Demonstração de uma doca personalizada do OBS com o painel Chat Unificado"><rect x="8" y="8" width="414" height="134" rx="9" fill="#171d2b" stroke="#434d67"/><rect x="8" y="8" width="414" height="26" rx="9" fill="#222b3e"/><circle cx="23" cy="21" r="4" fill="#a879ff"/><text x="36" y="24" fill="#dce1f0" font-size="10">Docas de navegador personalizadas</text><text x="23" y="52" fill="#aeb8d0" font-size="9">Nome da doca</text><rect x="23" y="59" width="130" height="23" rx="4" fill="#0c111d" stroke="#8f70ff"/><text x="32" y="74" fill="#f3f5ff" font-size="10">Chat Unificado</text><text x="170" y="52" fill="#aeb8d0" font-size="9">URL</text><rect x="170" y="59" width="236" height="23" rx="4" fill="#0c111d" stroke="#8f70ff"/><text x="179" y="74" fill="#c7c4ff" font-size="9">127.0.0.1:8000/?painel</text><rect x="325" y="101" width="81" height="25" rx="5" fill="#7254cf"/><text x="365" y="117" fill="#fff" font-size="9" text-anchor="middle" font-weight="700">Aplicar</text></svg>
@@ -250,7 +250,7 @@ body{display:flex;flex-direction:column;min-height:100dvh}
    <div class="obs-url"><span>http://127.0.0.1:8000/?obs</span><button class="copy" data-copy="http://127.0.0.1:8000/?obs">Copiar</button></div>
   </article>
  </div>
- <div class="callout"><span>✓</span><div>Depois dessa configuração, você não precisa recriar as fontes. No dia a dia, execute o comando de inicialização e controle tudo pela doca do OBS. Não é necessário manter outro navegador aberto; mantenha apenas o terminal do servidor ativo.</div></div>
+ <div class="callout"><span>✓</span><div>Depois dessa configuração, você não precisa recriar as fontes. No dia a dia, dê dois cliques no atalho Chat Unificado e controle tudo pela doca do OBS. Não é necessário manter outro navegador aberto; mantenha apenas a janela do servidor ativa.</div></div>
 </div></section>
 
 <section class="section"><div class="wrap">

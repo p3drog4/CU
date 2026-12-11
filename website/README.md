@@ -1,11 +1,9 @@
 # Site do Chat Unificado
 
-O `index.html` é a apresentação horizontal de instalação e configuração.
+Este diretório é publicado pelo GitHub Pages.
 
-Antes de publicar:
-
-1. O botão GitHub deve apontar para `https://github.com/p3drog4/CU`.
-2. O comando de instalação deve ser `npx --yes --prefer-online github:p3drog4/CU`.
-3. Informe Node.js 22+ e Git como requisitos; o npm/npx vem com Node.js e o Git é usado para obter o repositório.
-4. Não apresentar instruções de publicação npm, NPM_TOKEN ou 2FA npm.
-5. Ative GitHub Pages por GitHub Actions nas configurações do repositório.
+- Mantenha o layout e a navegação horizontal existentes.
+- O comando de instalação oficial deve ser `irm https://raw.githubusercontent.com/p3drog4/CU/main/install.ps1 | iex`.
+- Requisito do usuário final: Node.js 22 ou superior e conexão com a internet. Git não é necessário.
+- O instalador PowerShell é mantido na raiz do repositório em `install.ps1`.
+- Não incluir instruções de ZIP manual, BAT, `npx github:`, publicação npm ou NPM_TOKEN.

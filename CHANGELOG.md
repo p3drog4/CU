@@ -1,11 +1,23 @@
-# Histórico de alterações
+# Changelog
 
-## 2.0.1 — distribuição direta pelo GitHub
+## 2.0.3 — instalação direta por HTTPS (Windows)
 
-- Substituída a instalação via pacote npm publicado por instalação direta com `npx github:p3drog4/CU`.
-- Removidas as instruções e o workflow de publicação npm; não é necessário conta npm, NPM_TOKEN ou 2FA npm.
-- Atualizados site, README, guia de migração e ajuda da CLI para informar Node.js e Git como requisitos.
-- Mantidos o servidor, os adaptadores de captura e o HTML do painel/overlay.
+- Adicionado `install.ps1` na raiz do repositório como instalador oficial.
+- A instalação baixa o arquivo ZIP da branch `main` diretamente por HTTPS; Git não é necessário no computador do usuário final.
+- O instalador confere Node.js 22+, instala dependências e cria atalhos na Área de Trabalho e no Menu Iniciar.
+- Site, README e instruções passam a usar o mesmo comando PowerShell.
+- Mantidos os adaptadores de captura, o servidor, os filtros e a interface do OBS.
+- A distribuição não depende de publicação npm nem de conta npm/2FA.
+
+## 2.0.2 — preparação do instalador GitHub
+
+- Criado o instalador PowerShell que baixa o repositório por HTTPS.
+- Adicionada verificação de sintaxe PowerShell no workflow do Windows.
+
+## 2.0.1 — tentativa anterior de distribuição direta
+
+- Introduzida uma instalação baseada em `npx github:` que exigia Git no computador do usuário.
+- Essa abordagem foi substituída pela instalação por HTTPS em 2.0.3.
 
 ## 2.0.0 — preparação inicial da distribuição
 
